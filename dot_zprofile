@@ -1,0 +1,20 @@
+# Restore user, mise, nix, and Homebrew precedence after /etc/zprofile's path_helper
+typeset -U path PATH
+() {
+  local -a priority=(
+    ~/.local/bin
+    /Applications/mpv.app/Contents/MacOS
+    ~/.local/share/mise/shims
+    ~/.local/state/nix/profile/bin
+    ~/.nix-profile/bin
+    /nix/var/nix/profiles/default/bin
+    /opt/homebrew/bin
+    /opt/homebrew/sbin
+  )
+  local -a existing=()
+  local p
+  for p in $priority; do
+    [[ -d $p ]] && existing+=($p)
+  done
+  path=($existing $path)
+}

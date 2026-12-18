@@ -32,6 +32,8 @@ cask "1password"
 cask "agentsview"
 # Tools for building Android applications
 cask "android-studio"
+# Agent orchestration platform
+cask "antigravity"
 # Terminal interface for Antigravity agents
 cask "antigravity-cli"
 # Tool to customise input devices and automate computer systems
@@ -68,12 +70,15 @@ cask "telegram"
 cask "visual-studio-code"
 # JavaScript IDE
 cask "webstorm"
+vscode "astro-build.astro-vscode"
 vscode "asvetliakov.vscode-neovim"
+vscode "bradlc.vscode-tailwindcss"
 vscode "catppuccin.catppuccin-vsc"
 vscode "eamodio.gitlens"
 vscode "github.codespaces"
 vscode "jnoortheen.nix-ide"
 vscode "pkief.material-icon-theme"
 vscode "streetsidesoftware.code-spell-checker"
+vscode "tamasfe.even-better-toml"
 vscode "typescriptteam.native-preview"
 vscode "yzhang.markdown-all-in-one"

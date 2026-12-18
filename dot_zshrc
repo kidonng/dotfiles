@@ -1,0 +1,9 @@
+# Interactive zsh configuration
+
+autoload -Uz compinit && compinit
+
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
+
+(( $+commands[nvim] )) && alias v='nvim'

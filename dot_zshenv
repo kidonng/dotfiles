@@ -1,0 +1,44 @@
+# Deduplicate PATH and FPATH arrays automatically
+typeset -U path PATH fpath FPATH
+
+# Initialize system paths for non-login shells (/etc/zprofile only runs for login shells)
+if [[ ! -o login ]] && [[ ":${PATH}:" != *":/usr/local/bin:"* ]] && [[ -x /usr/libexec/path_helper ]]; then
+  eval "$(/usr/libexec/path_helper -s)"
+fi
+
+# Homebrew (check HOMEBREW_PREFIX so path_helper doesn't prevent setting env and priority)
+if [[ -z "${HOMEBREW_PREFIX:-}" ]] && [[ -x /opt/homebrew/bin/brew ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+fi
+
+# Nix (Determinate Nix /etc/zshenv only loads for SSH sessions)
+if [[ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
+  if [[ ":${PATH}:" != *":/nix/var/nix/profiles/default/bin:"* ]]; then
+    unset __ETC_PROFILE_NIX_SOURCED
+  fi
+  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
+# OrbStack
+if [[ ":${PATH}:" != *":${HOME}/.orbstack/bin:"* ]] && [[ -r ~/.orbstack/shell/init.zsh ]]; then
+  . ~/.orbstack/shell/init.zsh
+fi
+
+# mise shims for non-interactive shells (interactive shells activate full hooks in ~/.zshrc)
+if [[ ! -o interactive ]] && [[ ":${PATH}:" != *":${HOME}/.local/share/mise/shims:"* ]] && [[ -x /opt/homebrew/bin/mise ]]; then
+  eval "$(/opt/homebrew/bin/mise activate zsh --shims)"
+fi
+
+# User and application paths (matching ~/.config/fish/config.fish)
+if [[ ":${PATH}:" != *":/Applications/mpv.app/Contents/MacOS:"* ]] && [[ -d /Applications/mpv.app/Contents/MacOS ]]; then
+  path=(/Applications/mpv.app/Contents/MacOS $path)
+fi
+if [[ ":${PATH}:" != *":${HOME}/.local/bin:"* ]] && [[ -d ~/.local/bin ]]; then
+  path=(~/.local/bin $path)
+fi
+
+# Environment variables (matching ~/.config/fish/config.fish)
+export GOOGLE_CLOUD_PROJECT="project-20f98745-b415-458b-9d4"
+export GOOGLE_CLOUD_LOCATION="global"
+export SNACKS_WEZTERM=1
+(( $+commands[nvim] )) && export EDITOR=nvim

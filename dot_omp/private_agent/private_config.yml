@@ -1,9 +1,9 @@
 setupVersion: 3
 modelRoles:
-  default: google-vertex/gemini-4-hydrogen:high
-  smol: opencode-go/deepseek-v4.1-flash:high
-  slow: opencode-go/glm-5.3:max
-  advisor: opencode-go/deepseek-v4.1-flash:high
+  default: google-vertex/gemini-4-hydrogen
+  smol: opencode-go/muse-ember-1.1
+  slow: opencode-go/minimax-m4
+  advisor: opencode-go/muse-ember-1.1
   judge: openrouter/perplexity/pplx-decider-v1.3:free
 symbolPreset: nerd
 theme:
