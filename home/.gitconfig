@@ -7,3 +7,6 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/Users/kid/.local/share/mise/installs/gh/latest/.mise-bins/gh auth git-credential
+[ghq]
+	root = ~/dev
+	user = kidonng
