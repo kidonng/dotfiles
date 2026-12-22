@@ -1,4 +1,5 @@
 [tools]
+1password-cli = "latest"
 xcodes = "latest"
 
 [bootstrap.services.mise-history]
