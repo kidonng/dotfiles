@@ -1,0 +1,43 @@
+
+# ClashMac Default Configuration
+
+# Anchors
+x-base-provider: &base-provider {type: http, interval: 86400, health-check: {enable: true, url: 'https://www.google.com/generate_204', interval: 300} }
+
+x-rule-set-domain: &rule-set-domain { type: http, behavior: domain, format: mrs, interval: 86400 }
+x-rule-set-ipcidr: &rule-set-ipcidr { type: http, behavior: ipcidr, format: mrs, interval: 86400 }
+
+proxy-providers:
+  local-nodes:
+    type: file
+    path: ./nodes.yaml
+    health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
+
+# Custom Proxies
+proxies:
+
+proxy-groups:
+  - { name: OUTCN,     type: select, include-all: true }
+  - { name: CN,        type: select, include-all: true, proxies: [DIRECT] }
+  - { name: MATCH,     type: select, include-all: true }
+
+rules:
+  # local
+  - RULE-SET,Private,DIRECT
+  - RULE-SET,PrivateIP,DIRECT,no-resolve
+  # outcn
+  - RULE-SET,Proxy,OUTCN
+  - RULE-SET,ProxyIP,OUTCN,no-resolve
+  # cn
+  - RULE-SET,China,CN
+  - RULE-SET,ChinaIP,CN,no-resolve
+  # match
+  - MATCH,MATCH
+
+rule-providers:
+  Private:        { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Private.mrs }
+  Proxy:          { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Proxy.mrs }
+  China:          { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/China.mrs }
+  PrivateIP:      { <<: *rule-set-ipcidr, url: https://github.com/666OS/rules/raw/release/mihomo/ip/Private.mrs }
+  ProxyIP:        { <<: *rule-set-ipcidr, url: https://github.com/666OS/rules/raw/release/mihomo/ip/Proxy.mrs }
+  ChinaIP:        { <<: *rule-set-ipcidr, url: https://github.com/666OS/rules/raw/release/mihomo/ip/China.mrs }

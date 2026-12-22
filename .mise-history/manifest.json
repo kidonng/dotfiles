@@ -32,6 +32,12 @@
       "variants": []
     },
     {
+      "path": "home/Library/Application Support/ClashMac/profiles/Default.yaml",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/Library/Application Support/Tern/settings.json",
       "autosave": true,
       "encrypt": false,
