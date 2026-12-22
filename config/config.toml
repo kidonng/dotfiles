@@ -1,8 +1,10 @@
 [tools]
 1password-cli = "latest"
+bun = "latest"
 fish = "latest"
 gh = "latest"
 ghq = "latest"
+node = "latest"
 xcodes = "latest"
 
 [bootstrap.services.mise-history]
