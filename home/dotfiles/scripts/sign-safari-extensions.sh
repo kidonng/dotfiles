@@ -2,6 +2,7 @@
 # Rebuild and sign the Surfingkeys and Refined GitHub Safari extensions
 # with a free Apple Personal Team, then install them to ~/Applications.
 set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 TEAM_ID="${TEAM_ID:-6A8TA8CD5V}"
 BUNDLE_PREFIX="${BUNDLE_PREFIX:-com.kidonng}"
@@ -41,6 +42,10 @@ xcrun safari-web-extension-converter dist/production/safari \
 	--app-name Surfingkeys \
 	--bundle-identifier "$BUNDLE_PREFIX.Surfingkeys" \
 	--swift --macos-only --copy-resources --no-open --no-prompt
+# The converter template doesn't implement Surfingkeys' native commands
+# (clipboard, settings); keep the real handler in sync with it.
+cp "$SCRIPT_DIR/SafariWebExtensionHandler.swift" \
+	"build/Surfingkeys/Surfingkeys Extension/SafariWebExtensionHandler.swift"
 
 SK_VERSION="$(jq -r .version package.json)"
 rm -rf build/DerivedData
