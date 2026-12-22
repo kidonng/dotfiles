@@ -15,3 +15,4 @@ builtin = "history-watch"
 "~/.zshrc" = { mode = "track" }
 "~/Library/Application Support/ClashMac/profiles/Default.yaml" = { mode = "track" }
 "~/Library/Application Support/Tern/settings.json" = { mode = "track" }
+"~/dotfiles" = { mode = "track" }

@@ -1,0 +1,10 @@
+# 应用清单
+
+手动安装的应用存档；更新走应用内置机制，不经 Homebrew。
+
+| 应用 | 描述 | 下载页 |
+| --- | --- | --- |
+| Tern | 开源（MIT）Rust 原生终端，会话驻留在守护进程中、跨窗口与设备存活，并内置 omp、浏览器等分块。 | https://stencil.so/tern |
+| 1Password | 跨平台密码管理器，凭据端到端加密保存，支持自动填充与通行密钥。 | https://1password.com/downloads/mac/ |
+| ClashMac | 纯 SwiftUI 原生 macOS 代理客户端，基于 Mihomo 内核，支持系统代理与 TUN 增强模式。 | https://clashmac.app/ |
+| Notion | 笔记、文档、任务与知识库协作应用。 | https://www.notion.com/desktop |
