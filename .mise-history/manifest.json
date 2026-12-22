@@ -14,6 +14,12 @@
       "variants": []
     },
     {
+      "path": "home/.gitconfig",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.omp/agent/config.yml",
       "autosave": true,
       "encrypt": false,
