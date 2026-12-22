@@ -1,0 +1,351 @@
+{
+  "BTTPresetName" : "Default",
+  "BTTPresetColor" : "41.233500, 196.350000, 142.059225, 255.000000",
+  "BTTPresetUUID" : "1A61B02F-C676-4B72-8B1E-F549E0B3649F",
+  "BTTPresetContent" : [
+    {
+      "BTTAppBundleIdentifier" : "BT.G",
+      "BTTAppName" : "Global",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTAppSpecificSettings" : {
+        "BTTDisableGlobalTriggers" : false
+      },
+      "BTTTriggers" : [
+        {
+          "BTTLastUpdatedAt" : 1797967612.935384,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "40F8E8F5-50FE-4367-AC15-86A34A00DD34",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutKeyboardType" : -2052004921,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "a",
+          "BTTShortcutKeyCode" : 1004,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 0,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797967612.9354351,
+              "BTTTriggerParentUUID" : "40F8E8F5-50FE-4367-AC15-86A34A00DD34",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "29652B8C-0F5E-44B5-9ECD-F31BED988AA9",
+              "BTTPredefinedActionType" : 293,
+              "BTTPredefinedActionName" : "Act as Hyper Key",
+              "BTTAdditionalActionData" : {
+                "BTTActionHyperkeyExcludeShift" : false
+              },
+              "BTTActionHyperkeyExcludeShift" : "0",
+              "BTTOrder" : 0
+            }
+          ],
+          "BTTGestureNotes" : "Caps Lock → Hyper Key"
+        },
+        {
+          "BTTLastUpdatedAt" : 1797968581.2096801,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutKeyboardType" : -2052004921,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "s",
+          "BTTShortcutKeyCode" : 1,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 1966080,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797968581.205941,
+              "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "964B54B8-86F0-4630-AB7D-62B77EE8171E",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isTargetActive",
+                "BTTScriptString" : "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.apple.Safari'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.206207,
+              "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "388E9475-84B6-4AEA-89E3-BC591D105FCD",
+              "BTTPredefinedActionType" : 177,
+              "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
+              "BTTAppToShowOrHide" : "com.apple.Safari",
+              "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":false,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectAllWindows\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":false,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.206331,
+              "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "965516E3-C1B9-45EB-B70E-F35131943527",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.2064619,
+              "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "67CC226B-E61C-482D-985D-F6971B4411E5",
+              "BTTPredefinedActionType" : 49,
+              "BTTPredefinedActionName" : "Launch Application  or  Open File  or  Start Apple Script …",
+              "BTTLaunchPath" : "/Applications/Safari.app",
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.206593,
+              "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "B7F3ADA5-DE40-4DCE-AD24-7D9A3FB040AE",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
+            }
+          ],
+          "BTTGestureNotes" : "Hyper+S: Safari"
+        },
+        {
+          "BTTLastUpdatedAt" : 1797968581.4248171,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutKeyboardType" : -2052004921,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "p",
+          "BTTShortcutKeyCode" : 35,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 1966080,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797968581.4236631,
+              "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "DFE63ACD-4A44-43C9-8289-E044D34B71B7",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isTargetActive",
+                "BTTScriptString" : "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.apple.ActivityMonitor'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.4237251,
+              "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "D4572AFF-00BA-43C4-8D1D-E0DB34439FDC",
+              "BTTPredefinedActionType" : 177,
+              "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
+              "BTTAppToShowOrHide" : "com.apple.ActivityMonitor",
+              "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":false,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectAllWindows\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":false,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.423753,
+              "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "BC651B6C-6203-4FA7-BC38-07E97A5373F2",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.4237809,
+              "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "8F45C000-C0FE-4F51-9DAE-DF8ABDD86408",
+              "BTTPredefinedActionType" : 49,
+              "BTTPredefinedActionName" : "Launch Application  or  Open File  or  Start Apple Script …",
+              "BTTLaunchPath" : "/System/Applications/Utilities/Activity Monitor.app",
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.423811,
+              "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "503F999D-DCF3-4633-843D-ED45B9E21B87",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
+            }
+          ],
+          "BTTGestureNotes" : "Hyper+P: Activity Monitor"
+        },
+        {
+          "BTTLastUpdatedAt" : 1797968581.3383851,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutKeyboardType" : -2052004921,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "t",
+          "BTTShortcutKeyCode" : 17,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 1966080,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797968581.3370121,
+              "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "89E7F26A-F6CF-47FF-B49B-1AAC6D570484",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isTargetActive",
+                "BTTScriptString" : "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'so.stencil.tern'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.3370759,
+              "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "7F83BE00-89AB-4B3F-9BBC-602A2DA685E9",
+              "BTTPredefinedActionType" : 177,
+              "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
+              "BTTAppToShowOrHide" : "so.stencil.tern",
+              "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":false,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectAllWindows\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":false,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.3371069,
+              "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "440F5F20-F573-4B83-9D0F-9D311662AF32",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.337137,
+              "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "47C20E5C-7DF9-42F4-938F-78A3B3E8B8D8",
+              "BTTPredefinedActionType" : 49,
+              "BTTPredefinedActionName" : "Launch Application  or  Open File  or  Start Apple Script …",
+              "BTTLaunchPath" : "/Applications/Tern.app",
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968581.337168,
+              "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "13D26000-E645-486A-A43D-FE71CADC475E",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
+            }
+          ],
+          "BTTGestureNotes" : "Hyper+T: Tern"
+        },
+        {
+          "BTTLastUpdatedAt" : 1797968558.1363568,
+          "BTTTriggerType" : 0,
+          "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
+          "BTTUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+          "BTTAdditionalConfiguration" : "0",
+          "BTTShortcutKeyboardType" : -2052004921,
+          "BTTTriggerOnDown" : 1,
+          "BTTLayoutIndependentChar" : "f",
+          "BTTShortcutKeyCode" : 3,
+          "BTTShortcutAdvancedModifierKeys" : "0",
+          "BTTShortcutModifierKeys" : 1966080,
+          "BTTOrder" : 0,
+          "BTTAutoAdaptToKeyboardLayout" : 0,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1797968558.130013,
+              "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "F12A263A-BF61-44A9-B413-88AD339F6383",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isTargetActive",
+                "BTTScriptString" : "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.apple.finder'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968558.1303771,
+              "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "FAF33C37-3C6D-46F0-9D22-0A6867A6F8B8",
+              "BTTPredefinedActionType" : 177,
+              "BTTPredefinedActionName" : "Show  or  Hide Specific Application",
+              "BTTAppToShowOrHide" : "com.apple.finder",
+              "BTTShowHideAppConfig" : "{\"BTTShowHideSpecificAppMoveToSpace\":\"BTTShowHideSpecificAppHiddenToCurrentSpace\",\"BTTShowHideSpecificAppOnlyShow\":false,\"BTTShowHideSpecificAppOnlyHide\":false,\"BTTShowHideSpecificAffectedWindow\":\"BTTShowHideSpecificAppAffectAllWindows\",\"BTTShowHideSpecificMinimizeInstead\":false,\"BTTShowHideSpecificAppRegex\":\"\",\"BTTShowHideSpecificAppOnlyTreatActiveAsVisible\":true,\"BTTShowHideSpecificAppOnlyIfRunning\":false,\"BTTShowHideSpecificAppCMDN\":false,\"BTTShowHideSpecificAppMoveToCurrentSpace\":false,\"BTTShowHideSpecificAppMoveAllToCurrentSpace\":false}",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968558.1305461,
+              "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "AC64A686-75D4-4B33-9AE6-90A835D487B3",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968558.1307249,
+              "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "982FA331-D369-462E-B565-44C29FCC2D65",
+              "BTTPredefinedActionType" : 49,
+              "BTTPredefinedActionName" : "Launch Application  or  Open File  or  Start Apple Script …",
+              "BTTLaunchPath" : "/System/Library/CoreServices/Finder.app",
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1797968558.1309071,
+              "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "F64BC64A-F826-4062-ABCE-B3DD891D9685",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
+            }
+          ],
+          "BTTGestureNotes" : "Hyper+F: Finder"
+        }
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "BT.L",
+      "BTTAppName" : "Recently Used",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTTriggers" : [
+
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "com.apple.finder",
+      "BTTAppName" : "Finder",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTTriggers" : [
+
+      ]
+    }
+  ],
+  "BTTPresetSnapAreas" : [
+
+  ]
+}
