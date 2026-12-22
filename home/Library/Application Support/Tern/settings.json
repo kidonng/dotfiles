@@ -1,4 +1,5 @@
 {
   "font_size": 14,
-  "ui_font_size": 14
+  "ui_font_size": 14,
+  "shell": "/Users/kid/.local/share/mise/shims/fish"
 }
