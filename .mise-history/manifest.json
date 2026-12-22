@@ -14,6 +14,12 @@
       "variants": []
     },
     {
+      "path": "home/.config/fish",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.gitconfig",
       "autosave": true,
       "encrypt": false,
@@ -53,6 +59,8 @@
   "exclude": [],
   "recipients": [],
   "permissions": {
+    "home/.config/fish": 448,
+    "home/.config/fish/fish_variables": 384,
     "home/.omp/agent": 448,
     "home/.omp/agent/config.yml": 384,
     "home/Library": 448
