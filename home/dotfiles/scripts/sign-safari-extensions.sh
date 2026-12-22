@@ -10,6 +10,7 @@ REPO_ROOT="${REPO_ROOT:-$HOME/dev/github.com}"
 
 SK_REPO="$REPO_ROOT/brookhong/Surfingkeys"
 RG_REPO="$REPO_ROOT/refined-github/refined-github"
+LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
 
 if command -v mise >/dev/null 2>&1; then
 	tool() { mise exec -- "$@"; }
@@ -98,6 +99,15 @@ for src in \
 	rm -rf "$dst"
 	ditto "$src" "$dst"
 	codesign --verify --deep --strict "$dst"
+	# Register only the installed copy so Safari doesn't list the build product twice.
+	for appex in "$src"/Contents/PlugIns/*.appex; do
+		pluginkit -r "$appex" >/dev/null 2>&1 || true
+	done
+	"$LSREGISTER" -u "$src" >/dev/null 2>&1 || true
+	"$LSREGISTER" -f "$dst"
+	for appex in "$dst"/Contents/PlugIns/*.appex; do
+		pluginkit -a "$appex"
+	done
 	printf '%s: ' "$name"
 	codesign -dv --verbose=2 "$dst" 2>&1 |
 		grep -E '^(Identifier|TeamIdentifier)=|^Authority=Apple Development' |
