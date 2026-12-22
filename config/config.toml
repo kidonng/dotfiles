@@ -1,0 +1,12 @@
+[tools]
+xcodes = "latest"
+
+[bootstrap.services.mise-history]
+builtin = "history-watch"
+
+[dotfiles]
+"~/.agents" = { mode = "track" }
+"~/.config/mise/config.toml" = { mode = "track" }
+"~/.omp/agent/config.yml" = { mode = "track" }
+"~/.zshrc" = { mode = "track" }
+"~/Library/Application Support/Tern/settings.json" = { mode = "track" }

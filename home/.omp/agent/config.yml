@@ -1,0 +1,15 @@
+modelRoles:
+  default: opencode-go/deepseek-v4.1-flash
+  judge: openrouter/perplexity/pplx-decider-v1.3:free
+update:
+  auto: false
+setupVersion: 3
+edit:
+  modelVariants:
+    deepseek: hashline
+computer:
+  enabled: true
+memory:
+  backend: local
+autolearn:
+  enabled: true
