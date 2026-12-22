@@ -16,6 +16,7 @@ builtin = "history-watch"
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.gitconfig" = { mode = "track" }
 "~/.omp/agent/config.yml" = { mode = "track" }
+"~/.omp/agent/managed-skills" = { mode = "track" }
 "~/.zshrc" = { mode = "track" }
 "~/Library/Application Support/ClashMac/profiles/Default.yaml" = { mode = "track" }
 "~/Library/Application Support/Tern/settings.json" = { mode = "track" }

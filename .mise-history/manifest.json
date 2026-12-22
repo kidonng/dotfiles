@@ -32,6 +32,12 @@
       "variants": []
     },
     {
+      "path": "home/.omp/agent/managed-skills",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshrc",
       "autosave": true,
       "encrypt": false,
