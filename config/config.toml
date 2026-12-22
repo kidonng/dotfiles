@@ -18,3 +18,6 @@ builtin = "history-watch"
 "~/Library/Application Support/ClashMac/profiles/Default.yaml" = { mode = "track" }
 "~/Library/Application Support/Tern/settings.json" = { mode = "track" }
 "~/dotfiles" = { mode = "track" }
+
+[history]
+exclude = ["~/.config/fish/fish_variables"]
