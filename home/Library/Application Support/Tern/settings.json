@@ -1,7 +1,9 @@
 {
   "font_size": 14,
   "ui_font_size": 14,
+  "command_blocks": true,
   "shell": "/Users/kid/.local/share/mise/shims/fish",
+  "prompt_style": "tern",
   "files": {
     "wrap_code": true
   }
