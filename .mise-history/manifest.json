@@ -81,6 +81,7 @@
   "permissions": {
     "home/.config/fish": 448,
     "home/.config/fish/completions": 448,
+    "home/.config/fish/functions": 448,
     "home/.omp/agent": 448,
     "home/.omp/agent/config.yml": 384,
     "home/.ssh": 448,
