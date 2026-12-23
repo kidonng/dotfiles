@@ -4,7 +4,9 @@ bun = "latest"
 fish = "latest"
 gh = "latest"
 ghq = "latest"
+java = "25"
 node = "latest"
+sqlcl = "latest"
 xcodes = "latest"
 
 [bootstrap.services.mise-history]
