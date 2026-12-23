@@ -10,3 +10,4 @@
 | BetterTouchTool | 输入设备自定义与自动化工具，支持触控板、鼠标、键盘手势及窗口管理。 | https://folivora.ai/ |
 | Notion | 笔记、文档、任务与知识库协作应用。 | https://www.notion.com/desktop |
 | QQ | 腾讯官方即时通讯与音视频、文件传输客户端。 | https://im.qq.com/index/#/macos |
+| OrbStack | 轻量级容器与 Linux 虚拟机工具，兼容 Docker、Kubernetes 与 Rosetta。 | https://orbstack.dev/download |
