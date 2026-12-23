@@ -20,6 +20,12 @@
       "variants": []
     },
     {
+      "path": "home/.gemini/AGENTS.md",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.gitconfig",
       "autosave": true,
       "encrypt": false,
