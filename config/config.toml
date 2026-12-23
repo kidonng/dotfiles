@@ -5,6 +5,7 @@ fish = "latest"
 gh = "latest"
 ghq = "latest"
 node = "latest"
+"npm:@googleworkspace/gwscli" = { version = "latest", allow_low_downloads = "true" }
 oci = "latest"
 xcodes = "latest"
 
