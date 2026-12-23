@@ -38,6 +38,12 @@
       "variants": []
     },
     {
+      "path": "home/.ssh/config",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/.zshrc",
       "autosave": true,
       "encrypt": false,
@@ -70,6 +76,8 @@
     "home/.config/fish": 448,
     "home/.omp/agent": 448,
     "home/.omp/agent/config.yml": 384,
+    "home/.ssh": 448,
+    "home/.ssh/config": 384,
     "home/Library": 448
   }
 }

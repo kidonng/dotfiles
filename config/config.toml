@@ -18,6 +18,7 @@ builtin = "history-watch"
 "~/.gitconfig" = { mode = "track" }
 "~/.omp/agent/config.yml" = { mode = "track" }
 "~/.omp/agent/managed-skills" = { mode = "track" }
+"~/.ssh/config" = { mode = "track" }
 "~/.zshrc" = { mode = "track" }
 "~/Library/Application Support/ClashMac/profiles/Default.yaml" = { mode = "track" }
 "~/Library/Application Support/Tern/settings.json" = { mode = "track" }
