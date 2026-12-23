@@ -5,6 +5,7 @@
 - 不使用 Homebrew。CLI 工具统一用 mise 管理（`mise use -g <tool>@latest`），工具清单以已追踪的 `~/.config/mise/config.toml` 为准。
 - GUI 应用手动下载安装到 `/Applications`，并存档到 `~/dotfiles/apps.md`（名称、一句话描述、下载页）；更新走应用内置机制。应用清单以 `apps.md` 为准，不在此重复。
 - 查 GUI 应用元数据可用 Homebrew cask API：`https://formulae.brew.sh/api/cask/<token>.json`（取 version/url/sha256）。安装流程：下载 → 校验 SHA-256 → `ditto` 复制到 `/Applications` → `codesign --verify --deep --strict` 验证。
+- 腾讯 CDN（`qqdl.gtimg.cn`）的 QQ 安装包直链会返回 403，需先从官网 `pcConfig.json` 取 `downloadUrl`，再向 `https://im.qq.com/http2rpc/gotrpc/noauth/trpc.qqntv2.urlsign.UrlSign/GetSign` POST `{"url":"<直链>"}`（请求头 `x-oidb: {"uint32_command":"0x9b8e","uint32_service_type":1}`）换取带 `sign` 和 `t` 的签名地址。
 - 从交互式 shell 启动的 omp 及其子 shell 会继承 mise 激活后的 PATH，可直接调用受管命令；仅在未继承该 PATH 的非交互环境（cron、launchd、`env -i`，或目录局部的 mise 配置未激活）才需用 `mise exec -- <cmd>`（最小 PATH 下 mise 在 `~/.local/bin/mise`）。交互式 zsh/fish 分别通过 `~/.zshrc`、`~/.config/fish/config.fish` 激活 mise。
 - mise 官方安装脚本若因 shell 的 `debug` 内置命令冲突失败，改从 GitHub Release 下载 tarball 并用 `SHASUMS256.txt` 校验。
 

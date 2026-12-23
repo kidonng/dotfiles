@@ -9,3 +9,4 @@
 | ClashMac | 纯 SwiftUI 原生 macOS 代理客户端，基于 Mihomo 内核，支持系统代理与 TUN 增强模式。 | https://clashmac.app/ |
 | BetterTouchTool | 输入设备自定义与自动化工具，支持触控板、鼠标、键盘手势及窗口管理。 | https://folivora.ai/ |
 | Notion | 笔记、文档、任务与知识库协作应用。 | https://www.notion.com/desktop |
+| QQ | 腾讯官方即时通讯与音视频、文件传输客户端。 | https://im.qq.com/index/#/macos |
