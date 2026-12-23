@@ -4,6 +4,7 @@ bun = "latest"
 fish = "latest"
 gh = "latest"
 ghq = "latest"
+"http:acme.sh" = { version = "latest", url = "https://github.com/acmesh-official/acme.sh/archive/refs/tags/v{{ version }}.tar.gz", version_list_url = "https://api.github.com/repos/acmesh-official/acme.sh/tags", version_json_path = ".[].name", version_order = "semver", strip_components = 1 }
 node = "latest"
 "npm:@googleworkspace/gwscli" = { version = "latest", allow_low_downloads = "true" }
 oci = "latest"
