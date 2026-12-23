@@ -7,6 +7,8 @@ ghq = "latest"
 node = "latest"
 "npm:@googleworkspace/gwscli" = { version = "latest", allow_low_downloads = "true" }
 oci = "latest"
+"pypi:tccli" = { version = "latest", python = "3.11" }
+uv = "latest"
 xcodes = "latest"
 
 [bootstrap.services.mise-history]
@@ -27,3 +29,5 @@ builtin = "history-watch"
 
 [history]
 exclude = ["~/.config/fish/fish_variables"]
+
+[env]
