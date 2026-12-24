@@ -34,3 +34,6 @@ builtin = "history-watch"
 exclude = ["~/.config/fish/fish_variables"]
 
 [env]
+
+[settings.history]
+allow_secret_values = ["Redacted.Redacted<string>;"]
