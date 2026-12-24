@@ -4,7 +4,7 @@ description: "Configure BetterTouchTool triggers, presets, and keyboard/mouse ac
 x-omp-provenance:
   generator: manage_skill
   created: 2026-12-22T19:03:53.987Z
-  updated: 2026-12-24T08:48:31.042Z
+  updated: 2026-12-24T09:03:32.013Z
   sessions:
     - 01a29ef5-7c42-75bb-857c-d3fe37250aa4
     - 01a2a738-933f-70f7-8c44-a1160d49774c
@@ -88,8 +88,30 @@ Action type `264`, shortcut in `BTTShortcutToSend` as comma-separated key codes 
 
 ## Mouse side buttons (Button 3/4)
 
-Normal mouse triggers (`BTTTriggerClass: "BTTTriggerTypeNormalMouse"`) use `BTTTriggerType` = `1000 + buttonNumber`. Button 3 = `1003` (back side button), Button 4 = `1004` (forward side button). Actions can branch by active app via 431 IF JavaScript with `BTTAdditionalActionData.BTTScriptString` (NOT `BTTAppleScriptString`):
+Normal mouse triggers (`BTTTriggerClass: "BTTTriggerTypeNormalMouse"`) use `BTTTriggerType` = `1000 + buttonNumber`. Button 3 = `1003` (back side button), Button 4 = `1004` (forward side button). For app-only behavior use BTT's native per-app scope (next section), not IF JavaScript branching.
 
+## Per-app triggers (native override)
+
+App-specific triggers are app groups in `BTTPresetContent` of the preset export, e.g.:
+```json
+{
+  "BTTAppBundleIdentifier": "com.google.antigravity",
+  "BTTAppName": "Antigravity",
+  "BTTAppAutoInvertIcon": 1,
+  "BTTTriggers": [ /* trigger JSON objects, each with unique BTTUUID + action UUIDs */ ]
+}
+```
+App-scoped triggers take precedence over global triggers for that app. To modify a non-master preset (e.g. `mx_master_new`), export with `includeSettings=false`, edit the JSON to add/replace the app group with freshly generated UUIDs, then re-import:
+```bash
+bttcli import_preset path=/tmp/mod.bttpreset replaceExisting=true
+```
+BTT shows a native "Import Preset?" dialog; click **Import** (desktop-level click; window-local background click on the sheet may not register). Import rewrites `BTTPresetUUID` on every export — that is normal. Back up live presets first with `btt/export.sh` or `export_preset`.
+
+BTT MCP (`bttcli mcp --stdio`, requires temporarily enabling `BTTExternalMCPServerEnabled` + `BTTExternalMCPServerPort` and restarting BTT) offers `create_new_btt_trigger_from_json` with `app_bundle_identifier` and `manage_trigger_actions`, but `create_new_btt_trigger_from_json` imports only into the master preset (`Default`); do not use it to target `mx_master_new`. Restore MCP prefs when done.
+
+## IF JavaScript action (for non-native branching only)
+
+Action `431` uses `BTTAdditionalActionData.BTTScriptString` (NOT `BTTAppleScriptString`):
 ```json
 {
   "BTTPredefinedActionType": 431,
@@ -101,6 +123,7 @@ Normal mouse triggers (`BTTTriggerClass: "BTTTriggerTypeNormalMouse"`) use `BTTT
   "BTTOrder": 1
 }
 ```
+Use `431` IF JavaScript + `333` ELSE + `334` END IF only when native per-app scope or existing native actions cannot express the rule.
 
 ## App launcher toggle: native IF sequence (recommended)
 
