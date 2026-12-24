@@ -43,7 +43,7 @@
     "BTTTouchBarVisible" : false,
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 15,
+    "BTTNumberOfStarts" : 18,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -163,7 +163,7 @@
     "BSTSnapAreaDefaultShowPictogram" : false,
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000000000001
   },
-  "BTTPresetUUID" : "9FDE67E3-7246-4A7B-A60B-D55D992F7774",
+  "BTTPresetUUID" : "B20D74D9-B030-43D2-A9E8-FF3B286D370B",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797970397.0875359,
+          "BTTLastUpdatedAt" : 1798012226.6141551,
           "BTTTriggerType" : 767,
           "BTTTriggerTypeDescriptionReadOnly" : "Floating Menu",
           "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
@@ -1336,7 +1336,7 @@
           "BTTGestureNotes" : "Thumb Button"
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.6322188,
+          "BTTLastUpdatedAt" : 1798102020.6877561,
           "BTTTriggerType" : 1004,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 4",
           "BTTTriggerTypeDescription" : "Page Forward Button",
@@ -1346,13 +1346,55 @@
           "BTTOrder" : 9,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.632374,
+              "BTTLastUpdatedAt" : 1798102020.685353,
               "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
               "BTTIsPureAction" : true,
-              "BTTUUID" : "8C4BFE94-B075-47A1-96CB-A9AC3ED82705",
+              "BTTUUID" : "1A8B74D3-73C9-44E4-9AD9-7439AEB532DF",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isAntigravityForward",
+                "BTTScriptString" : "async function isAntigravityForward() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.google.antigravity'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.6854911,
+              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "94CE7154-C029-4FF3-B5F4-C6081CACA91E",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "55,30",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.6855721,
+              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "6FCBE4C5-178B-4284-85AD-2995AAF1F6BA",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.685638,
+              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "F53F2359-1696-4A11-B160-21E21A3F6E32",
               "BTTPredefinedActionType" : 78,
               "BTTPredefinedActionName" : "3F Swipe Right (Page Forward)",
-              "BTTOrder" : 131
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.6856909,
+              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "BE668830-D8BF-46F2-8D4A-0DA4C93594C0",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
             }
           ],
           "BTTGestureNotes" : "Page Forward Button"
@@ -1368,13 +1410,55 @@
           "BTTOrder" : 10,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6320028,
+              "BTTLastUpdatedAt" : 1798102020.672704,
               "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
               "BTTIsPureAction" : true,
-              "BTTUUID" : "0C952EAD-4FCE-422F-93AB-A5E5621433C4",
+              "BTTUUID" : "A4CE99FD-BE8C-4E73-8DE8-914DD2366F4F",
+              "BTTPredefinedActionType" : 431,
+              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
+              "BTTAdditionalActionData" : {
+                "BTTScriptType" : 3,
+                "BTTScriptFunctionToCall" : "isAntigravityBack",
+                "BTTScriptString" : "async function isAntigravityBack() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.google.antigravity'; }"
+              },
+              "BTTOrder" : 1
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.674072,
+              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "FB2D3FCF-62F5-47BF-9A40-0D235E605776",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "55,33",
+              "BTTOrder" : 2
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.674263,
+              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "5BD29B4C-0262-4E00-9B1C-F6522403FFA1",
+              "BTTPredefinedActionType" : 333,
+              "BTTPredefinedActionName" : "Else",
+              "BTTOrder" : 3
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.6743431,
+              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "B25C188E-C46E-469F-BE4C-2A25E639A3B7",
               "BTTPredefinedActionType" : 77,
               "BTTPredefinedActionName" : "3F Swipe Left (Page Back)",
-              "BTTOrder" : 132
+              "BTTOrder" : 4
+            },
+            {
+              "BTTLastUpdatedAt" : 1798102020.6744142,
+              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "43A8F05B-350D-41EB-BBC8-7FCEB1ABA66F",
+              "BTTPredefinedActionType" : 334,
+              "BTTPredefinedActionName" : "END If Condition",
+              "BTTOrder" : 5
             }
           ],
           "BTTGestureNotes" : "Page Backward Button"

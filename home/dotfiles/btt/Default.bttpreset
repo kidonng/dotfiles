@@ -43,7 +43,7 @@
     "BTTTouchBarVisible" : false,
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 15,
+    "BTTNumberOfStarts" : 18,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -163,7 +163,7 @@
     "BSTSnapAreaDefaultShowPictogram" : false,
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000000000001
   },
-  "BTTPresetUUID" : "02B7EC51-C1A5-4199-9669-F68617F33A2B",
+  "BTTPresetUUID" : "899D4B2C-8FBE-4347-98BF-FE48A4020D54",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
