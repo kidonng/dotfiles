@@ -43,7 +43,7 @@
     "BTTTouchBarVisible" : false,
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 18,
+    "BTTNumberOfStarts" : 20,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -163,7 +163,7 @@
     "BSTSnapAreaDefaultShowPictogram" : false,
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000000000001
   },
-  "BTTPresetUUID" : "899D4B2C-8FBE-4347-98BF-FE48A4020D54",
+  "BTTPresetUUID" : "AEC2E08E-0ADE-48DC-86D0-ABAD0C965C30",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -174,7 +174,7 @@
       },
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1797967612.935384,
+          "BTTLastUpdatedAt" : 1798102908.0709381,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "40F8E8F5-50FE-4367-AC15-86A34A00DD34",
@@ -189,7 +189,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797967612.9354351,
+              "BTTLastUpdatedAt" : 1798102908.0710192,
               "BTTTriggerParentUUID" : "40F8E8F5-50FE-4367-AC15-86A34A00DD34",
               "BTTIsPureAction" : true,
               "BTTUUID" : "29652B8C-0F5E-44B5-9ECD-F31BED988AA9",
@@ -205,7 +205,7 @@
           "BTTGestureNotes" : "Caps Lock → Hyper Key"
         },
         {
-          "BTTLastUpdatedAt" : 1798012078.171577,
+          "BTTLastUpdatedAt" : 1798102908.0709929,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
@@ -220,7 +220,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1798012078.1716681,
+              "BTTLastUpdatedAt" : 1798102908.0710001,
               "BTTTriggerParentUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
               "BTTIsPureAction" : true,
               "BTTUUID" : "5BAF9214-6547-4098-8FA1-24100B844A08",
@@ -234,7 +234,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.171751,
+              "BTTLastUpdatedAt" : 1798102908.0710411,
               "BTTTriggerParentUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
               "BTTIsPureAction" : true,
               "BTTUUID" : "A60A4C51-510E-4FCE-A53C-6D0A756AF41D",
@@ -245,7 +245,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.1718102,
+              "BTTLastUpdatedAt" : 1798102908.0709782,
               "BTTTriggerParentUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
               "BTTIsPureAction" : true,
               "BTTUUID" : "E4905592-5675-44F9-8E3B-AD039B38C266",
@@ -254,7 +254,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.1718659,
+              "BTTLastUpdatedAt" : 1798102908.0709529,
               "BTTTriggerParentUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
               "BTTIsPureAction" : true,
               "BTTUUID" : "9EA79697-FCF8-48E8-AA82-7CC073F73288",
@@ -264,7 +264,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.1719241,
+              "BTTLastUpdatedAt" : 1798102908.0710449,
               "BTTTriggerParentUUID" : "411ADED5-0945-4D39-BA9F-D932D7EB6C01",
               "BTTIsPureAction" : true,
               "BTTUUID" : "1D8F67A8-C6C9-428B-93F1-C8CD3BA60D99",
@@ -276,7 +276,7 @@
           "BTTGestureNotes" : "Hyper+N: Notion"
         },
         {
-          "BTTLastUpdatedAt" : 1797968581.2096801,
+          "BTTLastUpdatedAt" : 1798102908.0709271,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
@@ -291,7 +291,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797968581.205941,
+              "BTTLastUpdatedAt" : 1798102908.071058,
               "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
               "BTTIsPureAction" : true,
               "BTTUUID" : "964B54B8-86F0-4630-AB7D-62B77EE8171E",
@@ -305,7 +305,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.206207,
+              "BTTLastUpdatedAt" : 1798102908.0710258,
               "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
               "BTTIsPureAction" : true,
               "BTTUUID" : "388E9475-84B6-4AEA-89E3-BC591D105FCD",
@@ -316,7 +316,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.206331,
+              "BTTLastUpdatedAt" : 1798102908.070967,
               "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
               "BTTIsPureAction" : true,
               "BTTUUID" : "965516E3-C1B9-45EB-B70E-F35131943527",
@@ -325,7 +325,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.2064619,
+              "BTTLastUpdatedAt" : 1798102908.070935,
               "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
               "BTTIsPureAction" : true,
               "BTTUUID" : "67CC226B-E61C-482D-985D-F6971B4411E5",
@@ -335,7 +335,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.206593,
+              "BTTLastUpdatedAt" : 1798102908.0709229,
               "BTTTriggerParentUUID" : "93808E56-ECD3-48CF-9AED-930FD026C0FF",
               "BTTIsPureAction" : true,
               "BTTUUID" : "B7F3ADA5-DE40-4DCE-AD24-7D9A3FB040AE",
@@ -347,7 +347,7 @@
           "BTTGestureNotes" : "Hyper+S: Safari"
         },
         {
-          "BTTLastUpdatedAt" : 1798012078.0956469,
+          "BTTLastUpdatedAt" : 1798102908.0710349,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
@@ -362,7 +362,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1798012078.0967269,
+              "BTTLastUpdatedAt" : 1798102908.070919,
               "BTTTriggerParentUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
               "BTTIsPureAction" : true,
               "BTTUUID" : "61FAB0D8-FD48-4679-93F7-ED684BF9A809",
@@ -376,7 +376,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.097048,
+              "BTTLastUpdatedAt" : 1798102908.0709009,
               "BTTTriggerParentUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
               "BTTIsPureAction" : true,
               "BTTUUID" : "DD0927D8-A157-44C4-AFB8-C9AB6F8D7415",
@@ -387,7 +387,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.0972018,
+              "BTTLastUpdatedAt" : 1798102908.071049,
               "BTTTriggerParentUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
               "BTTIsPureAction" : true,
               "BTTUUID" : "14D5DCB0-3932-4E79-8123-86034694EBBB",
@@ -396,7 +396,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.0973148,
+              "BTTLastUpdatedAt" : 1798102908.0709491,
               "BTTTriggerParentUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
               "BTTIsPureAction" : true,
               "BTTUUID" : "772EF9CA-427B-47BE-9FCF-60EAB01B6D70",
@@ -406,7 +406,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1798012078.097429,
+              "BTTLastUpdatedAt" : 1798102908.071012,
               "BTTTriggerParentUUID" : "AFCB3C8C-F442-4B95-A435-EBCC13BF9810",
               "BTTIsPureAction" : true,
               "BTTUUID" : "39E1468B-D861-4816-97E1-82C3E51B143E",
@@ -418,7 +418,7 @@
           "BTTGestureNotes" : "Hyper+G: Gemini"
         },
         {
-          "BTTLastUpdatedAt" : 1797968581.4248171,
+          "BTTLastUpdatedAt" : 1798102908.0709071,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
@@ -433,7 +433,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797968581.4236631,
+              "BTTLastUpdatedAt" : 1798102908.070956,
               "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
               "BTTIsPureAction" : true,
               "BTTUUID" : "DFE63ACD-4A44-43C9-8289-E044D34B71B7",
@@ -447,7 +447,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.4237251,
+              "BTTLastUpdatedAt" : 1798102908.0710149,
               "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
               "BTTIsPureAction" : true,
               "BTTUUID" : "D4572AFF-00BA-43C4-8D1D-E0DB34439FDC",
@@ -458,7 +458,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.423753,
+              "BTTLastUpdatedAt" : 1798102908.070931,
               "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
               "BTTIsPureAction" : true,
               "BTTUUID" : "BC651B6C-6203-4FA7-BC38-07E97A5373F2",
@@ -467,7 +467,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.4237809,
+              "BTTLastUpdatedAt" : 1798102908.0709629,
               "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
               "BTTIsPureAction" : true,
               "BTTUUID" : "8F45C000-C0FE-4F51-9DAE-DF8ABDD86408",
@@ -477,7 +477,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.423811,
+              "BTTLastUpdatedAt" : 1798102908.071022,
               "BTTTriggerParentUUID" : "C0CF982B-B7A4-492F-B9D5-CFB8B051C3A4",
               "BTTIsPureAction" : true,
               "BTTUUID" : "503F999D-DCF3-4633-843D-ED45B9E21B87",
@@ -489,7 +489,7 @@
           "BTTGestureNotes" : "Hyper+P: Activity Monitor"
         },
         {
-          "BTTLastUpdatedAt" : 1797968581.3383851,
+          "BTTLastUpdatedAt" : 1798102908.071008,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
@@ -504,7 +504,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797968581.3370121,
+              "BTTLastUpdatedAt" : 1798102908.070997,
               "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "89E7F26A-F6CF-47FF-B49B-1AAC6D570484",
@@ -518,7 +518,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.3370759,
+              "BTTLastUpdatedAt" : 1798102908.0709419,
               "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7F83BE00-89AB-4B3F-9BBC-602A2DA685E9",
@@ -529,7 +529,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.3371069,
+              "BTTLastUpdatedAt" : 1798102908.07096,
               "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "440F5F20-F573-4B83-9D0F-9D311662AF32",
@@ -538,7 +538,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.337137,
+              "BTTLastUpdatedAt" : 1798102908.0709848,
               "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "47C20E5C-7DF9-42F4-938F-78A3B3E8B8D8",
@@ -548,7 +548,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1797968581.337168,
+              "BTTLastUpdatedAt" : 1798102908.071054,
               "BTTTriggerParentUUID" : "C1CA0EEA-A626-47B3-88D5-BEE3792D17B2",
               "BTTIsPureAction" : true,
               "BTTUUID" : "13D26000-E645-486A-A43D-FE71CADC475E",
@@ -560,7 +560,7 @@
           "BTTGestureNotes" : "Hyper+T: Tern"
         },
         {
-          "BTTLastUpdatedAt" : 1797968558.1363568,
+          "BTTLastUpdatedAt" : 1798102908.070915,
           "BTTTriggerType" : 0,
           "BTTTriggerClass" : "BTTTriggerTypeKeyboardShortcut",
           "BTTUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
@@ -575,7 +575,7 @@
           "BTTAutoAdaptToKeyboardLayout" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797968558.130013,
+              "BTTLastUpdatedAt" : 1798102908.0709891,
               "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
               "BTTIsPureAction" : true,
               "BTTUUID" : "F12A263A-BF61-44A9-B413-88AD339F6383",
@@ -589,7 +589,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1797968558.1303771,
+              "BTTLastUpdatedAt" : 1798102908.070945,
               "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
               "BTTIsPureAction" : true,
               "BTTUUID" : "FAF33C37-3C6D-46F0-9D22-0A6867A6F8B8",
@@ -600,7 +600,7 @@
               "BTTOrder" : 2
             },
             {
-              "BTTLastUpdatedAt" : 1797968558.1305461,
+              "BTTLastUpdatedAt" : 1798102908.0710039,
               "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
               "BTTIsPureAction" : true,
               "BTTUUID" : "AC64A686-75D4-4B33-9AE6-90A835D487B3",
@@ -609,7 +609,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797968558.1307249,
+              "BTTLastUpdatedAt" : 1798102908.070982,
               "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
               "BTTIsPureAction" : true,
               "BTTUUID" : "982FA331-D369-462E-B565-44C29FCC2D65",
@@ -619,7 +619,7 @@
               "BTTOrder" : 4
             },
             {
-              "BTTLastUpdatedAt" : 1797968558.1309071,
+              "BTTLastUpdatedAt" : 1798102908.0709109,
               "BTTTriggerParentUUID" : "F8D31543-0329-4CB0-A975-8D6B0F5BB8C8",
               "BTTIsPureAction" : true,
               "BTTUUID" : "F64BC64A-F826-4062-ABCE-B3DD891D9685",

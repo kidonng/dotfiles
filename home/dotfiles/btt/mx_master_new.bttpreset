@@ -43,7 +43,7 @@
     "BTTTouchBarVisible" : false,
     "BSTDontShowSnapAreasWhileModMoving" : 0,
     "BTTDrawingAreaHeight" : 626,
-    "BTTNumberOfStarts" : 18,
+    "BTTNumberOfStarts" : 20,
     "BTTTouchBarHapticFeedback" : 0,
     "BTTStageManagerLeftSnappingAreaIncreasePercentage" : 0.125,
     "showKeyboardTab" : true,
@@ -163,7 +163,7 @@
     "BSTSnapAreaDefaultShowPictogram" : false,
     "BSTSnapAreaDefaultPictoDistanceFromBottom" : 0.10000000000000001
   },
-  "BTTPresetUUID" : "B20D74D9-B030-43D2-A9E8-FF3B286D370B",
+  "BTTPresetUUID" : "2C7EBC92-9ACB-461F-8499-0C24A365D6D0",
   "BTTPresetContent" : [
     {
       "BTTAppBundleIdentifier" : "BT.G",
@@ -174,7 +174,7 @@
       },
       "BTTTriggers" : [
         {
-          "BTTLastUpdatedAt" : 1797964644.3097191,
+          "BTTLastUpdatedAt" : 1798102792.8295269,
           "BTTTriggerType" : 1324,
           "BTTTriggerTypeDescriptionReadOnly" : "Logitech Mouse Configuration",
           "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
@@ -182,7 +182,7 @@
           "BTTOrder" : 0,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6313291,
+              "BTTLastUpdatedAt" : 1798102792.8298368,
               "BTTTriggerParentUUID" : "0A66B211-C028-4A30-B911-DE6B9095D456",
               "BTTIsPureAction" : true,
               "BTTUUID" : "87F97722-029C-4C70-AB84-F565E2F0E7B8",
@@ -204,7 +204,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1798012226.6141551,
+          "BTTLastUpdatedAt" : 1798102792.8301082,
           "BTTTriggerType" : 767,
           "BTTTriggerTypeDescriptionReadOnly" : "Floating Menu",
           "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
@@ -214,7 +214,7 @@
           "BTTTriggerName" : "Floating Menu: Circular Action Ring",
           "BTTMenuItems" : [
             {
-              "BTTLastUpdatedAt" : 1797964561.1855621,
+              "BTTLastUpdatedAt" : 1798102792.830595,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -225,7 +225,7 @@
               "BTTTriggerName" : "Menu Item: Item1",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.626447,
+                  "BTTLastUpdatedAt" : 1798102792.8309488,
                   "BTTTriggerParentUUID" : "41B6EAED-8DEB-46C4-B423-42B8BE539061",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "CBB9702D-E2C9-4EB4-B4D0-99EC9F76B864",
@@ -290,7 +290,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.1856279,
+              "BTTLastUpdatedAt" : 1798102792.8312969,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -301,7 +301,7 @@
               "BTTTriggerName" : "Menu Item: Item2",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.6284719,
+                  "BTTLastUpdatedAt" : 1798102792.831512,
                   "BTTTriggerParentUUID" : "EC58B9CE-60D2-424A-8A9E-51C3FA0A4814",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "E551230F-6BD6-4608-97EE-1584466A92BC",
@@ -366,7 +366,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.185638,
+              "BTTLastUpdatedAt" : 1798102792.8317599,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -377,7 +377,7 @@
               "BTTTriggerName" : "Menu Item: Item3",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.6267319,
+                  "BTTLastUpdatedAt" : 1798102792.831969,
                   "BTTTriggerParentUUID" : "630C4866-7A37-4456-AC5D-0ED7D8BD1405",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "9B05F8FC-E5A2-418C-8B1C-6F6537E1AD33",
@@ -443,7 +443,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.185607,
+              "BTTLastUpdatedAt" : 1798102792.832751,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -454,7 +454,7 @@
               "BTTTriggerName" : "Menu Item: Item4",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.628891,
+                  "BTTLastUpdatedAt" : 1798102792.8329821,
                   "BTTTriggerParentUUID" : "182B4748-F60C-404F-A496-805A4CCB53EE",
                   "BTTIsPureAction" : true,
                   "BTTUUID" : "5811B242-495C-4DE2-B1D4-BEBF9A562FF4",
@@ -512,7 +512,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.18554,
+              "BTTLastUpdatedAt" : 1798102792.83321,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -523,7 +523,7 @@
               "BTTTriggerName" : "Menu Item: Item5",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.6261501,
+                  "BTTLastUpdatedAt" : 1798102792.83342,
                   "BTTTriggerParentUUID" : "B8C0D6BA-8890-4A9B-932D-264A059A2A7C",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "6B31D6F7-8EA8-4F46-A550-DCC7589016AB",
@@ -588,7 +588,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.1855969,
+              "BTTLastUpdatedAt" : 1798102792.833657,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -599,7 +599,7 @@
               "BTTTriggerName" : "Menu Item: Item6",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.627732,
+                  "BTTLastUpdatedAt" : 1798102792.8338661,
                   "BTTTriggerParentUUID" : "B993D112-C979-4FEB-994C-A80EC64B6B01",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "DD0DBEE4-F5F7-4282-BC6F-F9459EF588A8",
@@ -664,7 +664,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797964561.1855879,
+              "BTTLastUpdatedAt" : 1798102792.8341041,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -675,7 +675,7 @@
               "BTTTriggerName" : "Menu Item: Item7",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.6273999,
+                  "BTTLastUpdatedAt" : 1798102792.834331,
                   "BTTTriggerParentUUID" : "FE239BB4-F780-4CC6-B761-0BE6C5BBB5E1",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "2AFD36DD-5D75-4768-B0E1-8404D7C3BA8D",
@@ -740,7 +740,7 @@
               "BTTGestureNotes" : "Standard Item"
             },
             {
-              "BTTLastUpdatedAt" : 1797965801.7465072,
+              "BTTLastUpdatedAt" : 1798102792.834614,
               "BTTTriggerType" : 773,
               "BTTTriggerTypeDescription" : "Standard Item",
               "BTTTriggerParentUUID" : "6214AA4F-8CA7-4816-9B27-9CB8DDAE9398",
@@ -751,7 +751,7 @@
               "BTTTriggerName" : "Menu Item: ",
               "BTTMenuItemActions" : [
                 {
-                  "BTTLastUpdatedAt" : 1797963967.628047,
+                  "BTTLastUpdatedAt" : 1798102792.834841,
                   "BTTTriggerParentUUID" : "060C0A88-BF5B-4D82-8760-9EE821453408",
                   "BTTTriggerClass" : "BTTTriggerTypeFloatingMenu",
                   "BTTUUID" : "E7F30535-96EF-4561-9F98-AC9E99AE019B",
@@ -863,7 +863,7 @@
           "BTTMenuName" : "Circular Action Ring"
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.624675,
+          "BTTLastUpdatedAt" : 1798102792.8352211,
           "BTTTriggerType" : 202,
           "BTTTriggerTypeDescriptionReadOnly" : "",
           "BTTTriggerTypeDescription" : "Scroll Behavior Modifiers",
@@ -875,7 +875,7 @@
           "BTTGestureNotes" : "Scroll Behavior Modifiers"
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.624315,
+          "BTTLastUpdatedAt" : 1798102792.835464,
           "BTTTriggerType" : 1339,
           "BTTTriggerTypeDescriptionReadOnly" : "Scroll Modifier: Smooth Scrolling (like Trackpad)",
           "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
@@ -896,7 +896,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.6291561,
+          "BTTLastUpdatedAt" : 1798102792.8357,
           "BTTTriggerType" : 1343,
           "BTTTriggerTypeDescriptionReadOnly" : "Scroll Modifier: Space Switch Swipe (like Trackpad)",
           "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
@@ -916,7 +916,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.6308939,
+          "BTTLastUpdatedAt" : 1798102792.835978,
           "BTTTriggerType" : 1341,
           "BTTTriggerTypeDescriptionReadOnly" : "Scroll Modifier: Zoom In / Out (like Trackpad)",
           "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
@@ -939,7 +939,7 @@
           }
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.631572,
+          "BTTLastUpdatedAt" : 1798102792.8362222,
           "BTTTriggerType" : 202,
           "BTTTriggerTypeDescriptionReadOnly" : "",
           "BTTTriggerTypeDescription" : "MX Master Button Configuration",
@@ -951,7 +951,7 @@
           "BTTGestureNotes" : "MX Master Button Configuration"
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.6294041,
+          "BTTLastUpdatedAt" : 1798102792.836457,
           "BTTTriggerType" : 1007,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 7",
           "BTTTriggerTypeDescription" : "Scroll Wheel Mode Button",
@@ -961,7 +961,7 @@
           "BTTOrder" : 6,
           "BTTActionCategoryLongPress" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.630013,
+              "BTTLastUpdatedAt" : 1798102792.8367071,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "ECD0A180-F84F-494A-8646-123F80BBEC68",
@@ -973,7 +973,7 @@
               "BTTOrder" : 146
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6304278,
+              "BTTLastUpdatedAt" : 1798102792.836988,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7509D20F-55A7-4419-AF89-1E787A0F343A",
@@ -988,7 +988,7 @@
           ],
           "BTTActionCategoryButtonReleaseAfterLongPress" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.630223,
+              "BTTLastUpdatedAt" : 1798102792.837708,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "C6B80A44-1FE6-4012-9A1E-329FFD057DDD",
@@ -997,7 +997,7 @@
               "BTTOrder" : 147
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6306372,
+              "BTTLastUpdatedAt" : 1798102792.837929,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "24A7BC69-3FB1-4516-B925-2911CFF05BE3",
@@ -1011,7 +1011,7 @@
           ],
           "BTTActionCategoryButtonQuickRelease" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6295969,
+              "BTTLastUpdatedAt" : 1798102792.837249,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "DFA53420-7460-4F36-B52B-BA1BB71A4F3B",
@@ -1023,7 +1023,7 @@
               "BTTOrder" : 3
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6298089,
+              "BTTLastUpdatedAt" : 1798102792.837487,
               "BTTTriggerParentUUID" : "39E382A8-40F6-4DAA-B741-0117862C7F49",
               "BTTIsPureAction" : true,
               "BTTUUID" : "9689762A-D9CA-4F65-A1F4-0F6980B702E7",
@@ -1039,7 +1039,7 @@
           "BTTGestureNotes" : "Scroll Wheel Mode Button"
         },
         {
-          "BTTLastUpdatedAt" : 1797965086,
+          "BTTLastUpdatedAt" : 1798102792.838212,
           "BTTTriggerType" : 1006,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 6",
           "BTTTriggerTypeDescription" : "Thumb Button",
@@ -1049,7 +1049,7 @@
           "BTTOrder" : 7,
           "BTTActionCategoryDragDown" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6252298,
+              "BTTLastUpdatedAt" : 1798102792.838428,
               "BTTTriggerParentUUID" : "D227EBD5-9159-4FC0-8863-E56D8A88BB34",
               "BTTIsPureAction" : true,
               "BTTUUID" : "85FF2CD2-2C2B-424B-A11E-EE3686242011",
@@ -1060,23 +1060,23 @@
           ],
           "BTTActionCategoryDragLeftContinuous" : [
             {
-              "BTTLastUpdatedAt" : 1797965703.961993,
+              "BTTLastUpdatedAt" : 1798102792.838891,
               "BTTTriggerParentUUID" : "D227EBD5-9159-4FC0-8863-E56D8A88BB34",
               "BTTIsPureAction" : true,
               "BTTUUID" : "B6495AB9-932A-4CEE-8A54-66C8DACCC047",
               "BTTPredefinedActionType" : 575,
               "BTTPredefinedActionName" : "Start Smooth Space Switch",
               "BTTAdditionalActionData" : {
+                "BTTSpaceSwitchSpeed" : -2,
                 "BTTScrollModifierSensitivity" : 0.002,
-                "BTTSpaceSwitchDragSensitivity" : 20,
-                "BTTSpaceSwitchSpeed" : -2
+                "BTTSpaceSwitchDragSensitivity" : 20
               },
               "BTTOrder" : 124
             }
           ],
           "BTTActionCategoryDragUp" : [
             {
-              "BTTLastUpdatedAt" : 1797965632.651834,
+              "BTTLastUpdatedAt" : 1798102792.83866,
               "BTTTriggerParentUUID" : "D227EBD5-9159-4FC0-8863-E56D8A88BB34",
               "BTTIsPureAction" : true,
               "BTTUUID" : "1684B92E-8F11-470C-842D-71BCE6FA21B3",
@@ -1087,7 +1087,7 @@
           ],
           "BTTActionCategoryButtonQuickRelease" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.62535,
+              "BTTLastUpdatedAt" : 1798102792.8391299,
               "BTTTriggerParentUUID" : "D227EBD5-9159-4FC0-8863-E56D8A88BB34",
               "BTTIsPureAction" : true,
               "BTTUUID" : "62238087-F9A6-4D17-ABAB-CE17304FB61A",
@@ -1122,7 +1122,7 @@
           "BTTGestureNotes" : "Thumb Button"
         },
         {
-          "BTTLastUpdatedAt" : 1797965032.7133131,
+          "BTTLastUpdatedAt" : 1798102792.8394241,
           "BTTTriggerType" : 1006,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 6",
           "BTTTriggerTypeDescription" : "Thumb Button",
@@ -1133,7 +1133,7 @@
           "BTTOrder" : 8,
           "BTTActionCategoryDragRight" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6332431,
+              "BTTLastUpdatedAt" : 1798102792.840276,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "8F8CF3A5-B415-4D8B-A422-1A4A8E57441E",
@@ -1162,7 +1162,7 @@
               "BTTOrder" : 5
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6335011,
+              "BTTLastUpdatedAt" : 1798102792.8405771,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "EC4F9B81-4D47-4712-BEEC-375246645D48",
@@ -1173,7 +1173,7 @@
           ],
           "BTTActionCategoryDragLeft" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.632731,
+              "BTTLastUpdatedAt" : 1798102792.8396521,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "F0D08D02-BF2A-44D7-A516-AA28F9F30E88",
@@ -1202,7 +1202,7 @@
               "BTTOrder" : 1
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6330099,
+              "BTTLastUpdatedAt" : 1798102792.8400269,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "A63C63E6-981C-4DB4-A622-78438F2C7078",
@@ -1213,7 +1213,7 @@
           ],
           "BTTActionCategoryDragUpContinuous" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.633734,
+              "BTTLastUpdatedAt" : 1798102792.8419321,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "7E053DD4-53C0-4C5C-BFD8-2F410BF9AF87",
@@ -1233,7 +1233,7 @@
               "BTTOrder" : 8
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.633976,
+              "BTTLastUpdatedAt" : 1798102792.842212,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "1C1CAC58-24D8-4A63-B194-D0F303765AAA",
@@ -1243,7 +1243,7 @@
               "BTTOrder" : 9
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6342158,
+              "BTTLastUpdatedAt" : 1798102792.8424768,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "99ECE204-E1B7-4871-8E8E-5CB2235BB5EE",
@@ -1274,7 +1274,7 @@
           ],
           "BTTActionCategoryDragDownContinuous" : [
             {
-              "BTTLastUpdatedAt" : 1797963967.6344771,
+              "BTTLastUpdatedAt" : 1798102792.840878,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "5838DE61-D8D5-4167-8AED-9FD9AD84CA25",
@@ -1294,7 +1294,7 @@
               "BTTOrder" : 11
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.634726,
+              "BTTLastUpdatedAt" : 1798102792.84126,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "55C79B0E-9A63-49B2-8FF4-7D6536EE2237",
@@ -1304,7 +1304,7 @@
               "BTTOrder" : 12
             },
             {
-              "BTTLastUpdatedAt" : 1797963967.6349711,
+              "BTTLastUpdatedAt" : 1798102792.841558,
               "BTTTriggerParentUUID" : "ED60321B-2A12-4147-AAF0-AA2917D26187",
               "BTTIsPureAction" : true,
               "BTTUUID" : "A9B8835A-541B-4E89-A079-1B9663A49E37",
@@ -1336,7 +1336,7 @@
           "BTTGestureNotes" : "Thumb Button"
         },
         {
-          "BTTLastUpdatedAt" : 1798102020.6877561,
+          "BTTLastUpdatedAt" : 1798102792.8428979,
           "BTTTriggerType" : 1004,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 4",
           "BTTTriggerTypeDescription" : "Page Forward Button",
@@ -1346,61 +1346,19 @@
           "BTTOrder" : 9,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1798102020.685353,
+              "BTTLastUpdatedAt" : 1798102792.8431649,
               "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
               "BTTIsPureAction" : true,
-              "BTTUUID" : "1A8B74D3-73C9-44E4-9AD9-7439AEB532DF",
-              "BTTPredefinedActionType" : 431,
-              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
-              "BTTAdditionalActionData" : {
-                "BTTScriptType" : 3,
-                "BTTScriptFunctionToCall" : "isAntigravityForward",
-                "BTTScriptString" : "async function isAntigravityForward() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.google.antigravity'; }"
-              },
-              "BTTOrder" : 1
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.6854911,
-              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "94CE7154-C029-4FF3-B5F4-C6081CACA91E",
-              "BTTPredefinedActionType" : 264,
-              "BTTPredefinedActionName" : "",
-              "BTTShortcutToSend" : "55,30",
-              "BTTOrder" : 2
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.6855721,
-              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "6FCBE4C5-178B-4284-85AD-2995AAF1F6BA",
-              "BTTPredefinedActionType" : 333,
-              "BTTPredefinedActionName" : "Else",
-              "BTTOrder" : 3
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.685638,
-              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "F53F2359-1696-4A11-B160-21E21A3F6E32",
+              "BTTUUID" : "B9FAD943-1656-4F76-A839-0701D5C076AA",
               "BTTPredefinedActionType" : 78,
               "BTTPredefinedActionName" : "3F Swipe Right (Page Forward)",
-              "BTTOrder" : 4
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.6856909,
-              "BTTTriggerParentUUID" : "6900FC5B-7908-442C-99DC-249F78E027CF",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "BE668830-D8BF-46F2-8D4A-0DA4C93594C0",
-              "BTTPredefinedActionType" : 334,
-              "BTTPredefinedActionName" : "END If Condition",
-              "BTTOrder" : 5
+              "BTTOrder" : 1
             }
           ],
           "BTTGestureNotes" : "Page Forward Button"
         },
         {
-          "BTTLastUpdatedAt" : 1797963967.6317949,
+          "BTTLastUpdatedAt" : 1798102792.843468,
           "BTTTriggerType" : 1003,
           "BTTTriggerTypeDescriptionReadOnly" : "Button 3",
           "BTTTriggerTypeDescription" : "Page Backward Button",
@@ -1410,55 +1368,13 @@
           "BTTOrder" : 10,
           "BTTActionsToExecute" : [
             {
-              "BTTLastUpdatedAt" : 1798102020.672704,
+              "BTTLastUpdatedAt" : 1798102792.843719,
               "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
               "BTTIsPureAction" : true,
-              "BTTUUID" : "A4CE99FD-BE8C-4E73-8DE8-914DD2366F4F",
-              "BTTPredefinedActionType" : 431,
-              "BTTPredefinedActionName" : "If Java Script Returns True (Condition)",
-              "BTTAdditionalActionData" : {
-                "BTTScriptType" : 3,
-                "BTTScriptFunctionToCall" : "isAntigravityBack",
-                "BTTScriptString" : "async function isAntigravityBack() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.google.antigravity'; }"
-              },
-              "BTTOrder" : 1
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.674072,
-              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "FB2D3FCF-62F5-47BF-9A40-0D235E605776",
-              "BTTPredefinedActionType" : 264,
-              "BTTPredefinedActionName" : "",
-              "BTTShortcutToSend" : "55,33",
-              "BTTOrder" : 2
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.674263,
-              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "5BD29B4C-0262-4E00-9B1C-F6522403FFA1",
-              "BTTPredefinedActionType" : 333,
-              "BTTPredefinedActionName" : "Else",
-              "BTTOrder" : 3
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.6743431,
-              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "B25C188E-C46E-469F-BE4C-2A25E639A3B7",
+              "BTTUUID" : "9F212678-A8F2-4569-B75C-0CF3416E4520",
               "BTTPredefinedActionType" : 77,
               "BTTPredefinedActionName" : "3F Swipe Left (Page Back)",
-              "BTTOrder" : 4
-            },
-            {
-              "BTTLastUpdatedAt" : 1798102020.6744142,
-              "BTTTriggerParentUUID" : "19367516-B725-4E01-86B0-3A69D6ADC9C5",
-              "BTTIsPureAction" : true,
-              "BTTUUID" : "43A8F05B-350D-41EB-BBC8-7FCEB1ABA66F",
-              "BTTPredefinedActionType" : 334,
-              "BTTPredefinedActionName" : "END If Condition",
-              "BTTOrder" : 5
+              "BTTOrder" : 1
             }
           ],
           "BTTGestureNotes" : "Page Backward Button"
@@ -1479,6 +1395,57 @@
       "BTTAppAutoInvertIcon" : 1,
       "BTTTriggers" : [
 
+      ]
+    },
+    {
+      "BTTAppBundleIdentifier" : "com.google.antigravity",
+      "BTTAppName" : "Antigravity",
+      "BTTAppAutoInvertIcon" : 1,
+      "BTTTriggers" : [
+        {
+          "BTTLastUpdatedAt" : 1798102792.844739,
+          "BTTTriggerType" : 1003,
+          "BTTTriggerTypeDescriptionReadOnly" : "Button 3",
+          "BTTTriggerTypeDescription" : "Antigravity: Page Backward Button",
+          "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
+          "BTTUUID" : "E70D86D3-C2E2-4983-8EB5-04F7C24AD663",
+          "BTTOrder" : 1,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798102792.8449979,
+              "BTTTriggerParentUUID" : "E70D86D3-C2E2-4983-8EB5-04F7C24AD663",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "56F2F15D-CB04-4942-81B8-A551B310374B",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "55,33",
+              "BTTOrder" : 1
+            }
+          ],
+          "BTTGestureNotes" : "Antigravity: Page Backward Button"
+        },
+        {
+          "BTTLastUpdatedAt" : 1798102792.845288,
+          "BTTTriggerType" : 1004,
+          "BTTTriggerTypeDescriptionReadOnly" : "Button 4",
+          "BTTTriggerTypeDescription" : "Antigravity: Page Forward Button",
+          "BTTTriggerClass" : "BTTTriggerTypeNormalMouse",
+          "BTTUUID" : "A891D2A3-597A-4148-870F-F121A8AE6EF5",
+          "BTTOrder" : 2,
+          "BTTActionsToExecute" : [
+            {
+              "BTTLastUpdatedAt" : 1798102792.8455229,
+              "BTTTriggerParentUUID" : "A891D2A3-597A-4148-870F-F121A8AE6EF5",
+              "BTTIsPureAction" : true,
+              "BTTUUID" : "439EC9D0-7A7F-4FA4-BD6A-2AB30B979025",
+              "BTTPredefinedActionType" : 264,
+              "BTTPredefinedActionName" : "",
+              "BTTShortcutToSend" : "55,30",
+              "BTTOrder" : 1
+            }
+          ],
+          "BTTGestureNotes" : "Antigravity: Page Forward Button"
+        }
       ]
     }
   ],
