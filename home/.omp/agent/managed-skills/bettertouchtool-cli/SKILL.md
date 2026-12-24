@@ -4,14 +4,13 @@ description: "Configure BetterTouchTool triggers, presets, and keyboard/mouse ac
 x-omp-provenance:
   generator: manage_skill
   created: 2026-12-22T19:03:53.987Z
-  updated: 2026-12-22T19:43:32.609Z
+  updated: 2026-12-24T08:48:31.042Z
   sessions:
     - 01a29ef5-7c42-75bb-857c-d3fe37250aa4
+    - 01a2a738-933f-70f7-8c44-a1160d49774c
   projects:
     - /Users/kid/dotfiles
 ---
-
-# BetterTouchTool CLI configuration
 
 Use `bttcli` for trigger CRUD and preset import/export. Prefer it over UI automation.
 
@@ -55,6 +54,7 @@ $B export_preset name=<preset> outputPath=/path/file.bttpreset
 - `get_triggers trigger_type=0` returns pure actions; filter `get_triggers` by `BTTTriggerClass` instead.
 - Input `BTTTriggerTypeDescription` lands in `BTTGestureNotes`.
 - When replacing `BTTActionsToExecute` via `update_trigger`, explicitly set `BTTOrder` on each action (1, 2, ...); default 0 can run new actions before existing ones.
+- `BTTBelongsToApp` in trigger exports is read-only metadata; it does not assign app scope.
 
 ## Keyboard shortcut trigger
 
@@ -82,6 +82,26 @@ $B export_preset name=<preset> outputPath=/path/file.bttpreset
 - `BTTShortcutKeyboardType` is only used if `BTTKeyboardShortcutScope` is 1; omit/0 = works all keyboards.
 - F1-F19/arrows/Home/End/PageUp-PageDown/Forward Delete/Help/Keypad Clear include Fn flag 8388608.
 
+## Send keyboard shortcut action
+
+Action type `264`, shortcut in `BTTShortcutToSend` as comma-separated key codes (modifiers first, sorted highest to lowest, then key code). Examples: ⌘[ = `"55,33"`, ⌘] = `"55,30"`, ⌘C = `"55,8"`.
+
+## Mouse side buttons (Button 3/4)
+
+Normal mouse triggers (`BTTTriggerClass: "BTTTriggerTypeNormalMouse"`) use `BTTTriggerType` = `1000 + buttonNumber`. Button 3 = `1003` (back side button), Button 4 = `1004` (forward side button). Actions can branch by active app via 431 IF JavaScript with `BTTAdditionalActionData.BTTScriptString` (NOT `BTTAppleScriptString`):
+
+```json
+{
+  "BTTPredefinedActionType": 431,
+  "BTTAdditionalActionData": {
+    "BTTScriptType": 3,
+    "BTTScriptFunctionToCall": "isTargetApp",
+    "BTTScriptString": "async function isTargetApp() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.google.antigravity'; }"
+  },
+  "BTTOrder": 1
+}
+```
+
 ## App launcher toggle: native IF sequence (recommended)
 
 Fully native app switch/toggle with no shell script and no delay:
@@ -104,7 +124,7 @@ IF action JSON:
   "BTTAdditionalActionData": {
     "BTTScriptType": 3,
     "BTTScriptFunctionToCall": "isTargetActive",
-    "BTTAppleScriptString": "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.apple.finder'; }"
+    "BTTScriptString": "async function isTargetActive() { const a = await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'}); return a === 'com.apple.finder'; }"
   },
   "BTTOrder": 1
 }
@@ -125,7 +145,7 @@ Launch action:
 {"BTTPredefinedActionType": 49, "BTTLaunchPath": "/System/Library/CoreServices/Finder.app", "BTTOrder": 4}
 ```
 
-- Bundle ids/paths: Finder `com.apple.finder` `/System/Library/CoreServices/Finder.app`; Safari `com.apple.Safari` `/Applications/Safari.app`; Tern `so.stencil.tern` `/Applications/Tern.app`; Activity Monitor `com.apple.ActivityMonitor` `/System/Applications/Utilities/Activity Monitor.app`.
+- Bundle ids/paths: Finder `com.apple.finder` `/System/Library/CoreServices/Finder.app`; Safari `com.apple.Safari` `/Applications/Safari.app`; Tern `so.stencil.tern` `/Applications/Tern.app`; Antigravity `com.google.antigravity` `/Applications/Antigravity.app`; Activity Monitor `com.apple.ActivityMonitor` `/System/Applications/Utilities/Activity Monitor.app`.
 - `BTTActiveAppBundleIdentifier` accessible in Core JS via `await get_string_variable({variable_name: 'BTTActiveAppBundleIdentifier'})`.
 - Test: `bttcli execute_assigned_actions_for_trigger uuid=<uuid>`; window count `osascript -e 'tell application "System Events" to tell process "Finder" to count windows'`, frontmost via System Events. Verified: 0-window app -> opens 1 window + front; repeat -> hides; repeat -> shows existing 1 window.
 - Show/Hide alone (177) without Launch does not create a window when a running app has zero windows. Launch Application (49) natively handles switch + reopen.
