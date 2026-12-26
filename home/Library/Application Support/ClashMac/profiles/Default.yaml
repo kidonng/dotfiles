@@ -12,14 +12,21 @@ proxy-providers:
     type: file
     path: ./nodes.yaml
     health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
+    exclude-filter: '^\[直连'
+  uda:
+    type: file
+    path: ./nodes.yaml
+    filter: '^\[直连'
+    health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
 
 # Custom Proxies
 proxies:
 
 proxy-groups:
-  - { name: OUTCN,     type: select, include-all: true }
+  - { name: OUTCN,     type: select, include-all: true, proxies: [UDA] }
   - { name: CN,        type: select, include-all: true, proxies: [DIRECT] }
   - { name: MATCH,     type: select, include-all: true }
+  - { name: UDA, type: select, use: [uda] }
 
 rules:
   # local
