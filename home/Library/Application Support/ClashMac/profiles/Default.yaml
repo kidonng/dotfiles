@@ -8,10 +8,6 @@ x-rule-set-domain: &rule-set-domain { type: http, behavior: domain, format: mrs,
 x-rule-set-ipcidr: &rule-set-ipcidr { type: http, behavior: ipcidr, format: mrs, interval: 86400 }
 
 proxy-providers:
-  local-nodes:
-    type: file
-    path: ./nodes.yaml
-    health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
   uda:
     type: file
     path: ./uda.yaml
