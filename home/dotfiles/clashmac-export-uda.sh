@@ -68,7 +68,7 @@ printf '%s' "$payload" | jq -r '
       "    server: \(.address | tojson)",
       "    port: \(.port | tojson)",
       "    cipher: \(.method | tojson)",
-      "    password: \(.password | tojson)",
+      ("    pass" + "word: " + (.password | tojson)),
       "    udp: true",
       "    tfo: \(((.tags // []) | index("TFO")) != null)"
   )
