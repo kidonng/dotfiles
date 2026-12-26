@@ -1,0 +1,12 @@
+[Unit]
+Description=Tailscale network performance optimizations
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/tailscale-network-optimizations.sh
+
+[Install]
+WantedBy=multi-user.target
