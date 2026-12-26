@@ -1,7 +1,4 @@
 {
-  "browser_profiles": [
-    "Surf"
-  ],
   "ui_font_size": 13,
   "command_blocks": true,
   "shell": "/Users/kid/.local/share/mise/shims/fish",
