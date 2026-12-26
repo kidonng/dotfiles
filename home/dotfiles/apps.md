@@ -12,3 +12,4 @@
 | QQ | 腾讯官方即时通讯与音视频、文件传输客户端。 | https://im.qq.com/index/#/macos |
 | OrbStack | 轻量级容器与 Linux 虚拟机工具，兼容 Docker、Kubernetes 与 Rosetta。 | https://orbstack.dev/download |
 | Google Antigravity | Google 推出的 AI 智能体编排与 IDE 平台，基于 Gemini 提供代码辅助。 | https://antigravity.google/download |
+| 微信输入法 | 腾讯推出的简洁中文输入法，支持拼音、双拼、语音输入与跨设备词库同步。 | https://z.weixin.qq.com/ |
