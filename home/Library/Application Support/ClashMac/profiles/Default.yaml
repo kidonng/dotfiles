@@ -23,7 +23,6 @@ proxies:
 proxy-groups:
   - { name: OUTCN,     type: select, include-all: true }
   - { name: CN,        type: select, include-all: true, proxies: [DIRECT] }
-  - { name: MATCH,     type: select, include-all: true }
 
 rules:
   # local
@@ -36,7 +35,7 @@ rules:
   - RULE-SET,China,CN
   - RULE-SET,ChinaIP,CN,no-resolve
   # match
-  - MATCH,MATCH
+  - MATCH,OUTCN
 
 rule-providers:
   Private:        { <<: *rule-set-domain, url: https://github.com/666OS/rules/raw/release/mihomo/domain/Private.mrs }
