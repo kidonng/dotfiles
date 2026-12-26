@@ -21,10 +21,9 @@ proxy-providers:
 proxies:
 
 proxy-groups:
-  - { name: OUTCN,     type: select, include-all: true, proxies: [UDA] }
+  - { name: OUTCN,     type: select, include-all: true }
   - { name: CN,        type: select, include-all: true, proxies: [DIRECT] }
   - { name: MATCH,     type: select, include-all: true }
-  - { name: UDA, type: select, use: [uda] }
 
 rules:
   # local
