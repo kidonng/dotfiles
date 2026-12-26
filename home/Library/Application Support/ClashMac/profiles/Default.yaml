@@ -12,11 +12,9 @@ proxy-providers:
     type: file
     path: ./nodes.yaml
     health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
-    exclude-filter: '^\[直连'
   uda:
     type: file
-    path: ./nodes.yaml
-    filter: '^\[直连'
+    path: ./uda.yaml
     health-check: { enable: true, url: https://www.google.com/generate_204, interval: 300 }
 
 # Custom Proxies
