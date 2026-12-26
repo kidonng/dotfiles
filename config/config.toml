@@ -22,6 +22,7 @@ builtin = "history-watch"
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.gemini/AGENTS.md" = { mode = "track" }
 "~/.gitconfig" = { mode = "track" }
+"~/.local/bin/tailscale" = { mode = "track" }
 "~/.omp/agent/config.yml" = { mode = "track" }
 "~/.omp/agent/managed-skills" = { mode = "track" }
 "~/.ssh/config" = { mode = "track" }
