@@ -1,6 +1,5 @@
 {
-  "font_size": 14,
-  "ui_font_size": 14,
+  "ui_font_size": 13,
   "command_blocks": true,
   "shell": "/Users/kid/.local/share/mise/shims/fish",
   "prompt_style": "tern",
