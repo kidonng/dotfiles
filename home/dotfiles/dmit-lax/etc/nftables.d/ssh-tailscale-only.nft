@@ -1,0 +1,7 @@
+table inet ssh_tailscale_only {
+	chain input {
+		type filter hook input priority 0; policy accept;
+		tcp dport 22 iifname { "lo", "tailscale0" } accept
+		tcp dport 22 counter drop
+	}
+}

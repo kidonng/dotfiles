@@ -1,0 +1,13 @@
+[Unit]
+Description=Restrict SSH to loopback and tailscale0
+After=local-fs.target
+Before=ssh.service ssh.socket
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStartPre=-/usr/sbin/nft delete table inet ssh_tailscale_only
+ExecStart=/usr/sbin/nft -f /etc/nftables.d/ssh-tailscale-only.nft
+
+[Install]
+WantedBy=multi-user.target
