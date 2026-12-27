@@ -5,6 +5,7 @@
   "shell": "/Users/kid/.local/share/mise/shims/fish",
   "prompt_style": "tern",
   "files": {
+    "font_size": 14,
     "wrap_code": true
   }
 }
