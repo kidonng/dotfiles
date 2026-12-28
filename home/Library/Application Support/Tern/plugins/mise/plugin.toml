@@ -1,8 +1,8 @@
 schema = 1
 id = "mise"
 name = "mise"
-version = "0.1.0"
-description = "Shows mise ls as a table of tools, versions, sources and requests."
+version = "0.2.0"
+description = "Shows mise ls and mise dot ls as native tables."
 icon = "box"
 host = "host.luau"
 
@@ -13,4 +13,17 @@ match = [
 	"mise ls *",
 	"mise list",
 	"mise list *",
+]
+
+[[lenses]]
+id = "dot_ls"
+match = [
+	"mise dot ls",
+	"mise dot ls *",
+	"mise dot status",
+	"mise dot status *",
+	"mise dotfiles ls",
+	"mise dotfiles ls *",
+	"mise dotfiles status",
+	"mise dotfiles status *",
 ]
