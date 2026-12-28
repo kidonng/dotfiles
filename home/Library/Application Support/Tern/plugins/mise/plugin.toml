@@ -1,0 +1,16 @@
+schema = 1
+id = "mise"
+name = "mise"
+version = "0.1.0"
+description = "Shows mise ls as a table of tools, versions, sources and requests."
+icon = "box"
+host = "host.luau"
+
+[[lenses]]
+id = "ls"
+match = [
+	"mise ls",
+	"mise ls *",
+	"mise list",
+	"mise list *",
+]
