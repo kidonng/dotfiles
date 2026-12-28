@@ -74,6 +74,12 @@
       "variants": []
     },
     {
+      "path": "home/Library/Application Support/Tern/syntaxes",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
       "path": "home/dotfiles",
       "autosave": true,
       "encrypt": false,
