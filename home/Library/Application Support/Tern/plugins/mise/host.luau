@@ -735,14 +735,22 @@ local function parse_grid(block: { string }, words: { string }, file_table: bool
 	local rows: { { string } } = {}
 	local cells: { string } = {}
 	local prev: { number? } = {}
-	local closed: { boolean } = {}
-	for k = 1, n do
-		cells[k] = ""
-		prev[k] = nil
-		closed[k] = false
+	local has_row = false
+	local mode_done = false
+
+	local function reset()
+		for k = 1, n do
+			cells[k] = ""
+			prev[k] = nil
+		end
+		has_row = false
+		mode_done = false
 	end
 
 	local function flush()
+		if not has_row then
+			return
+		end
 		local any = false
 		for k = 1, n do
 			if cells[k] ~= "" then
@@ -753,12 +761,10 @@ local function parse_grid(block: { string }, words: { string }, file_table: bool
 		if any then
 			table.insert(rows, table.clone(cells))
 		end
-		for k = 1, n do
-			cells[k] = ""
-			prev[k] = nil
-			closed[k] = false
-		end
+		reset()
 	end
+
+	reset()
 
 	for _, line in body do
 		local chunks: { string } = {}
@@ -770,15 +776,32 @@ local function parse_grid(block: { string }, words: { string }, file_table: bool
 			end
 		end
 		if any then
-			local start_new = false
-			for k = 1, n do
-				if chunks[k] ~= "" and closed[k] then
-					start_new = true
-					break
+			if file_table then
+				-- The mode column starts every file row. A wrapped mode keeps
+				-- appending until it matches a complete mode or ends short.
+				if has_row and chunks[2] ~= "" and mode_done then
+					flush()
 				end
-			end
-			if start_new then
-				flush()
+				if not has_row then
+					if chunks[2] == "" then
+						return nil
+					end
+					has_row = true
+					mode_done = false
+				end
+			else
+				-- Edit rows start where File, Edit and State all begin.
+				local starts_row = has_row == false
+					or (chunks[1] ~= "" and chunks[2] ~= "" and chunks[n] ~= "")
+				if starts_row and has_row then
+					flush()
+				end
+				if not has_row then
+					if chunks[1] == "" then
+						return nil
+					end
+					has_row = true
+				end
 			end
 			for k = 1, n do
 				local ch = chunks[k]
@@ -791,16 +814,14 @@ local function parse_grid(block: { string }, words: { string }, file_table: bool
 						cells[k] = cells[k] .. ch
 					end
 					prev[k] = #ch
-					local complete = #ch < ws[k]
-						or ends_ellipsis(ch)
-						or (file_table and k == 2 and DOT_MODES[ch] == true)
-					if complete then
-						closed[k] = true
-					else
-						closed[k] = false
-					end
-				else
-					closed[k] = true
+				end
+			end
+			if file_table and chunks[2] ~= "" then
+				if DOT_MODES[cells[2]] == true
+					or ends_ellipsis(cells[2])
+					or #chunks[2] < ws[2]
+				then
+					mode_done = true
 				end
 			end
 		end
