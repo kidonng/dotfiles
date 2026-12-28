@@ -16,7 +16,7 @@ match = [
 ]
 
 [[lenses]]
-id = "dot_ls"
+id = "dot-ls"
 match = [
 	"mise dot ls",
 	"mise dot ls *",

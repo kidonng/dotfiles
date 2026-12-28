@@ -606,6 +606,17 @@ type DotParsed = {
 
 local DOT_FILE_HEADER: { string } = { "Target", "Mode", "Source", "Config", "State" }
 local DOT_EDIT_HEADER: { string } = { "File", "Edit", "Config", "State" }
+local DOT_MODES: { [string]: boolean } = {
+	track = true,
+	copy = true,
+	symlink = true,
+	["symlink-each"] = true,
+	template = true,
+	content = true,
+	absent = true,
+	permissions = true,
+	fnox = true,
+}
 
 local function grid_header_runs(line: string, words: { string }): { Run }?
 	local rs = runs(line)
@@ -634,8 +645,9 @@ end
 -- Reassemble mise's aligned grid. Columns are located from the header (which
 -- wraps at very narrow widths); a chunk shorter than its column width closes
 -- that cell, and a non-empty chunk in an already closed column starts the next
--- row. A truncated cell (ending in "...") is complete even at full width.
-local function parse_grid(block: { string }, words: { string }): { { string } }?
+-- row. A truncated cell (ending in "...") or a complete mode name is closed
+-- even at full width.
+local function parse_grid(block: { string }, words: { string }, file_table: boolean): { { string } }?
 	local n = #words
 	local hr = grid_header_runs(block[1], words)
 	if not hr then
@@ -779,7 +791,10 @@ local function parse_grid(block: { string }, words: { string }): { { string } }?
 						cells[k] = cells[k] .. ch
 					end
 					prev[k] = #ch
-					if #ch < ws[k] or ends_ellipsis(ch) then
+					local complete = #ch < ws[k]
+						or ends_ellipsis(ch)
+						or (file_table and k == 2 and DOT_MODES[ch] == true)
+					if complete then
 						closed[k] = true
 					else
 						closed[k] = false
@@ -821,7 +836,7 @@ local function parse_dot_output(lines: { string }): DotParsed?
 					table.insert(block, lines[j])
 					j += 1
 				end
-				local rows = parse_grid(block, words)
+				local rows = parse_grid(block, words, words[1] == "Target")
 				if rows == nil then
 					return nil
 				end
@@ -1232,4 +1247,4 @@ local dot_ls: LensDef<DotState> = {
 	end,
 }
 
-tern.lens.define("dot_ls", dot_ls)
+tern.lens.define("dot-ls", dot_ls)
