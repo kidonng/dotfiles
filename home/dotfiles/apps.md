@@ -15,3 +15,4 @@
 | Google Antigravity | Google 推出的 AI 智能体编排与 IDE 平台，基于 Gemini 提供代码辅助。 | https://antigravity.google/download |
 | 微信输入法 | 腾讯推出的简洁中文输入法，支持拼音、双拼、语音输入与跨设备词库同步。 | https://z.weixin.qq.com/ |
 | Tailscale | 基于 WireGuard 的零配置私有网络（Mesh VPN）客户端，提供系统扩展与应用内快速连接。 | https://tailscale.com/download/mac |
+| AgentsView | 本地优先的 AI 编程会话归档与分析桌面应用，聚合 60+ 代理格式会话，支持搜索、成本统计与 MCP。 | https://www.agentsview.io/ |
