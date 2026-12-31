@@ -236,8 +236,8 @@ function resolveToken(): string | null {
   try {
     const proc = Bun.spawnSync(["gh", "auth", "token"], { stdout: "pipe", stderr: "ignore" });
     if (proc.exitCode === 0) {
-      const token = proc.stdout.toString().trim();
-      if (token) return token;
+      const ghToken = proc.stdout.toString().trim();
+      if (ghToken) return ghToken;
     }
   } catch {
     // gh not installed or not authenticated; fall back to unauthenticated requests.
