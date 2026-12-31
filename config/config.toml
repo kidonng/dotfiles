@@ -32,6 +32,7 @@ builtin = "history-watch"
 "~/Library/Application Support/Tern/plugins/mise" = { mode = "track" }
 "~/Library/Application Support/Tern/settings.json" = { mode = "track" }
 "~/Library/Application Support/Tern/syntaxes" = { mode = "track" }
+"~/Library/Application Support/nushell" = { mode = "track" }
 "~/dotfiles" = { mode = "track" }
 
 [history]

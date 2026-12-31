@@ -1,0 +1,23 @@
+ls
+cat AGENTS.md
+da dad adadadada 
+cd
+^ls
+ls
+cd /tmp/test/
+ls
+^ls
+cat AGENTS.md
+git status
+cd ~/dev/github.com/refined-github/refined-github/
+git status
+^git status
+date
+^date
+ls
+ls | where size > 10K
+ls | where size > 10KB
+ls | where size > 5KB
+fish
+fish
+cd ~/dev/github.com/refined-github/refined-github/
