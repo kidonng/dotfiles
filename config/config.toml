@@ -41,4 +41,4 @@ exclude = ["~/.config/fish/fish_variables", "/Users/kid/Library/Application Supp
 [env]
 
 [settings.history]
-allow_secret_values = ["Redacted.Redacted<string>;"]
+allow_secret_values = ["Redacted.Redacted<string>;", "proc.stdout.toString().trim()"]
