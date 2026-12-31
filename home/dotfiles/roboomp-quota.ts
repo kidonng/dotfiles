@@ -20,7 +20,7 @@
  */
 
 const API = "https://api.github.com";
-const FRESH_TOLERANCE_MS = 10_000;
+const REACTION_MATCH_TOLERANCE_MS = 10_000;
 
 type CandidateKind = "issue" | "issue_comment" | "review_comment" | "pull_request";
 
@@ -49,11 +49,6 @@ interface Options {
   watch: boolean;
   intervalSec: number;
   json: boolean;
-}
-
-interface BotEyes {
-  anyAt: number | null;
-  freshAt: number | null;
 }
 
 interface Accepted {
@@ -431,7 +426,8 @@ function toCandidate(event: GHEvent, opts: Options, repoSet: Set<string>): Candi
   return null;
 }
 
-async function fetchBotEyes(candidate: Candidate, bot: string): Promise<BotEyes> {
+async function fetchBotEyesTimes(candidate: Candidate, bot: string): Promise<number[]> {
+  const times: number[] = [];
   for (let page = 1; page <= 10; page++) {
     const reactions = await api<GHReaction[]>(
       `${candidate.reactionsPath}?content=eyes&per_page=100&page=${page}`,
@@ -442,13 +438,11 @@ async function fetchBotEyes(candidate: Candidate, bot: string): Promise<BotEyes>
       if (reaction.content !== "eyes") continue;
       if (normalizeLogin(reaction.user?.login) !== bot) continue;
       const at = Date.parse(reaction.created_at);
-      if (!Number.isFinite(at)) continue;
-      const fresh = at >= candidate.eventAt - FRESH_TOLERANCE_MS ? at : null;
-      return { anyAt: at, freshAt: fresh };
+      if (Number.isFinite(at) && !times.includes(at)) times.push(at);
     }
     if (reactions.length < 100) break;
   }
-  return { anyAt: null, freshAt: null };
+  return times.sort((a, b) => a - b);
 }
 
 async function guessAssociation(candidates: Candidate[]): Promise<string | null> {
@@ -537,64 +531,98 @@ async function collect(opts: Options): Promise<Report> {
   const { cap, reason: capReason } = resolveCap(association, opts, loginNorm);
 
   const relevant = allCandidates.filter((candidate) => candidate.eventAt >= now - opts.windowMs - 120_000);
-  const eyes = new Map<string, BotEyes>();
-  const loadEyes = async (candidate: Candidate): Promise<BotEyes> => {
-    const cached = eyes.get(candidate.id);
+  const bySubject = new Map<string, Candidate[]>();
+  for (const candidate of allCandidates) {
+    const group = bySubject.get(candidate.reactionsPath);
+    if (group) group.push(candidate);
+    else bySubject.set(candidate.reactionsPath, [candidate]);
+  }
+
+  const eyesTimesBySubject = new Map<string, number[]>();
+  const loadSubjectEyes = async (subject: string): Promise<number[]> => {
+    const cached = eyesTimesBySubject.get(subject);
     if (cached) return cached;
-    const result = await fetchBotEyes(candidate, opts.bot);
-    eyes.set(candidate.id, result);
-    return result;
+    const group = bySubject.get(subject);
+    if (!group || group.length === 0) return [];
+    const times = await fetchBotEyesTimes(group[0]!, opts.bot);
+    eyesTimesBySubject.set(subject, times);
+    return times;
   };
 
-  const statuses = await Promise.all(
-    relevant.map(async (candidate) => ({ candidate, eyes: await loadEyes(candidate) })),
-  );
-  const hasStaleReopen = statuses.some(
-    ({ candidate, eyes }) =>
-      eyes.anyAt !== null &&
-      eyes.freshAt === null &&
-      candidate.kind === "issue" &&
-      candidate.action === "reopened",
-  );
+  // A subject (issue, PR or comment) carries at most one 👀 from the bot.
+  // Attribute each reaction timestamp to the latest candidate on that subject
+  // at or before it, so a later reopen's fresh 👀 cannot also mark an earlier
+  // rejected open on the same issue.
+  const assignedReaction = new Map<string, number>();
+  const processedSubjects = new Set<string>();
+  const processSubject = async (subject: string): Promise<void> => {
+    if (processedSubjects.has(subject)) return;
+    processedSubjects.add(subject);
+    const group = [...(bySubject.get(subject) ?? [])].sort((a, b) => a.eventAt - b.eventAt);
+    if (group.length === 0) return;
+    const times = await loadSubjectEyes(subject);
+    for (const reactionAt of times) {
+      let target: Candidate | null = null;
+      for (const candidate of group) {
+        if (assignedReaction.has(candidate.id)) continue;
+        if (candidate.eventAt > reactionAt + REACTION_MATCH_TOLERANCE_MS) continue;
+        if (!target || candidate.eventAt > target.eventAt) target = candidate;
+      }
+      if (target) assignedReaction.set(target.id, reactionAt);
+    }
+  };
+
+  for (const candidate of relevant) {
+    await processSubject(candidate.reactionsPath);
+  }
 
   const acceptedByCandidate = new Map<string, { at: number; via: Accepted["via"] }>();
+  const staleReopens = relevant.filter((candidate) => {
+    if (assignedReaction.has(candidate.id)) return false;
+    if (candidate.kind !== "issue" || candidate.action !== "reopened") return false;
+    const times = eyesTimesBySubject.get(candidate.reactionsPath) ?? [];
+    return times.some((at) => at < candidate.eventAt + REACTION_MATCH_TOLERANCE_MS);
+  });
 
-  if (!hasStaleReopen) {
-    for (const { candidate, eyes } of statuses) {
-      if (eyes.freshAt !== null) {
-        acceptedByCandidate.set(candidate.id, { at: eyes.freshAt, via: "reaction" });
+  if (staleReopens.length === 0) {
+    for (const candidate of relevant) {
+      const reactionAt = assignedReaction.get(candidate.id);
+      if (reactionAt !== undefined) {
+        acceptedByCandidate.set(candidate.id, { at: reactionAt, via: "reaction" });
       }
     }
   } else {
     // GitHub reactions are idempotent: reopening an issue that already carries
-    // roboomp's 👀 adds no fresh reaction. Replay roboomp's sliding window over
-    // the chronological candidates, treating a fresh 👀 as confirmed admission
-    // and a stale 👀 on a reopened issue as admission only if the window had room.
+    // roboomp's 👀 adds no fresh reaction. Replay the sliding window over the
+    // chronological candidates, treating an attributed 👀 as confirmed
+    // admission and a prior 👀 on a reopened issue as admission only if the
+    // window had room.
+    for (const candidate of allCandidates) {
+      await processSubject(candidate.reactionsPath);
+    }
     const acceptedTimes: number[] = [];
     for (const candidate of allCandidates) {
-      const state = await loadEyes(candidate);
-      if (state.freshAt !== null) {
-        acceptedTimes.push(state.freshAt);
-        acceptedByCandidate.set(candidate.id, { at: state.freshAt, via: "reaction" });
+      const reactionAt = assignedReaction.get(candidate.id);
+      if (reactionAt !== undefined) {
+        acceptedTimes.push(reactionAt);
+        acceptedByCandidate.set(candidate.id, { at: reactionAt, via: "reaction" });
         continue;
       }
-      if (
-        state.anyAt !== null &&
-        candidate.kind === "issue" &&
-        candidate.action === "reopened"
-      ) {
-        const inWindow = acceptedTimes.filter((at) => at > candidate.eventAt - opts.windowMs).length;
-        if (cap === null || inWindow < cap) {
-          const at = candidate.eventAt + 2_000; // receipt lags the GitHub event by a second or two
-          acceptedTimes.push(at);
-          acceptedByCandidate.set(candidate.id, { at, via: "reopen-simulation" });
-        }
+      if (candidate.kind !== "issue" || candidate.action !== "reopened") continue;
+      const times = eyesTimesBySubject.get(candidate.reactionsPath) ?? [];
+      const hadPriorEyes = times.some((at) => at < candidate.eventAt + REACTION_MATCH_TOLERANCE_MS);
+      if (!hadPriorEyes) continue;
+      const inWindow = acceptedTimes.filter((at) => at > candidate.eventAt - opts.windowMs).length;
+      if (cap === null || inWindow < cap) {
+        const at = candidate.eventAt + 2_000; // receipt lags the GitHub event by a second or two
+        acceptedTimes.push(at);
+        acceptedByCandidate.set(candidate.id, { at, via: "reopen-simulation" });
       }
     }
   }
 
   const accepted: Accepted[] = [];
-  for (const { candidate } of statuses) {
+  for (const candidate of relevant) {
     const entry = acceptedByCandidate.get(candidate.id);
     if (!entry) continue;
     const expiresAt = entry.at + opts.windowMs;
@@ -608,11 +636,18 @@ async function collect(opts: Options): Promise<Report> {
   const nextRenewalAt = accepted.length > 0 ? Math.min(...accepted.map((item) => item.expiresAt)) : null;
   const nextSlotAt = cap === null ? null : remaining! > 0 ? now : nextRenewalAt;
 
+  const latestAcceptedAtBySubject = new Map<string, number>();
+  for (const candidate of allCandidates) {
+    if (!acceptedByCandidate.has(candidate.id)) continue;
+    const previous = latestAcceptedAtBySubject.get(candidate.reactionsPath) ?? -Infinity;
+    if (candidate.eventAt > previous) latestAcceptedAtBySubject.set(candidate.reactionsPath, candidate.eventAt);
+  }
   const unacknowledged = relevant
     .filter(
       (candidate) =>
         candidate.eventAt >= now - opts.windowMs &&
-        !acceptedByCandidate.has(candidate.id),
+        !acceptedByCandidate.has(candidate.id) &&
+        candidate.eventAt >= (latestAcceptedAtBySubject.get(candidate.reactionsPath) ?? -Infinity),
     )
     .sort((a, b) => b.eventAt - a.eventAt);
 
