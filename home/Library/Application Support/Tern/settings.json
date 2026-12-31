@@ -4,7 +4,7 @@
   "font_family": "Maple Mono NF CN",
   "code_font": "Maple Mono NF CN",
   "command_blocks": true,
-  "shell": "/Users/kid/.local/share/mise/shims/fish",
+  "shell": "/Users/kid/.local/share/mise/shims/nu",
   "prompt_style": "tern",
   "files": {
     "font_size": 14
