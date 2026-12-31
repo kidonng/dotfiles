@@ -36,7 +36,7 @@ builtin = "history-watch"
 "~/dotfiles" = { mode = "track" }
 
 [history]
-exclude = ["~/.config/fish/fish_variables"]
+exclude = ["~/.config/fish/fish_variables", "/Users/kid/Library/Application Support/nushell/history.txt", "*.msgpackz"]
 
 [env]
 

@@ -99,7 +99,9 @@
     }
   ],
   "exclude": [
-    "~/.config/fish/fish_variables"
+    "~/.config/fish/fish_variables",
+    "/Users/kid/Library/Application Support/nushell/history.txt",
+    "*.msgpackz"
   ],
   "recipients": [],
   "permissions": {
