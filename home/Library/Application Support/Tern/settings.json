@@ -10,6 +10,7 @@
     "font_size": 14
   },
   "git": {
+    "diff_file_view": true,
     "path_tree": true
   }
 }
