@@ -330,7 +330,7 @@ async function api<T>(path: string, opts: { allow404?: boolean } = {}): Promise<
     const reset = response.headers.get("x-ratelimit-reset");
     let hint = "";
     if (remaining === "0" && reset) {
-      hint = ` (rate limit resets at ${new Date(Number(reset) * 1000).toISOString()})`;
+      hint = ` (rate limit resets at ${new Date(Number(reset) * 1000).toTimeString().slice(0, 8)})`;
     } else if (!authToken) {
       hint = " (unauthenticated request; run `gh auth login` or set GITHUB_TOKEN)";
     }
@@ -731,7 +731,7 @@ async function collect(opts: Options): Promise<Report> {
 }
 
 function shortClock(iso: string): string {
-  return `${iso.slice(11, 19)}Z`;
+  return new Date(iso).toTimeString().slice(0, 8);
 }
 
 function formatDuration(ms: number): string {
@@ -902,7 +902,6 @@ function submissionsTable(
   const rows = submissionRows(report);
   const cols: TableCol[] = [
     { id: "event", head: "Event", grow: 1, priority: 9 },
-    { id: "issue", head: "Issue", mono: true, truncate: "middle", priority: 7 },
     { id: "status", head: "Status", priority: 8 },
     { id: "at", head: "Submitted", align: "end", mono: true, priority: 6 },
     { id: "expires", head: "Expires", align: "end", mono: true, priority: 5 },
@@ -914,8 +913,10 @@ function submissionsTable(
       id: row.id,
       title: row.url,
       cells: {
-        event: { text: row.label, dot: tone },
-        issue: `${row.repo}#${row.number}`,
+        event: {
+          text: [span(`${row.repo}#${row.number}`, "mono"), ` · ${row.label}`],
+          dot: tone,
+        },
         status: { badge: { text: status, tone } },
         at: shortClock(row.at),
         expires: row.expiresAt ? shortClock(row.expiresAt) : "—",
@@ -942,13 +943,13 @@ function detailCard(row: SubmissionRow | undefined, now: number) {
   const items: KvItem[] = [
     { k: "Repo", v: [span(row.repo, "mono")] },
     { k: "Event", v: row.label },
-    { k: "Submitted", v: [span(`${shortClock(row.at)} UTC`, "mono")] },
+    { k: "Submitted", v: [span(shortClock(row.at), "mono")] },
   ];
   if (accepted && row.expiresAt) {
     const ttl = Date.parse(row.expiresAt) - now;
     items.push({
       k: "Expires",
-      v: [span(`${shortClock(row.expiresAt)} UTC`, "mono"), span(`   in ${formatDuration(ttl)}`, "muted")],
+      v: [span(shortClock(row.expiresAt), "mono"), span(`   in ${formatDuration(ttl)}`, "muted")],
     });
     items.push({
       k: "Evidence",
@@ -957,7 +958,7 @@ function detailCard(row: SubmissionRow | undefined, now: number) {
   } else {
     items.push({ k: "Evidence", v: [span("No fresh 👀 observed", "muted")] });
   }
-  items.push({ k: "Link", v: [span(row.url, "link", { href: row.url })] });
+  items.push({ k: "Link", v: [span(row.url.replace(/^https?:\/\//, ""), "link", { href: row.url })] });
 
   let note = "";
   if (!accepted) {
