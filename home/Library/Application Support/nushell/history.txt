@@ -21,3 +21,6 @@ ls | where size > 5KB
 fish
 fish
 cd ~/dev/github.com/refined-github/refined-github/
+print ($env.config.completions.external.completer != null)
+'git swi' | commandline complete --detailed | select value description | to nuon
+exit
