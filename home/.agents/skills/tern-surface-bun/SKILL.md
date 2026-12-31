@@ -3,9 +3,9 @@ name: tern-surface-bun
 description: >-
   Builds and verifies single-file Bun TSX tools that draw native Tern UI through
   the Tern Surface Protocol (@stencil-hq/tern), using Bun auto-install and testing
-  against a real Tern pane. Use when asked to render a dashboard, table, picker,
-  or TUI with Tern, port plain CLI output to Tern, use @stencil-hq/tern without
-  installing dependencies, or debug Tern TSP frames and verification.
+  with tern shot or a real Tern pane. Use when asked to render a dashboard, table,
+  picker, or TUI with Tern, port plain CLI output to Tern, use @stencil-hq/tern
+  without installing dependencies, or debug Tern TSP frames and verification.
 ---
 
 # Tern Surface Protocol with Bun single-file apps
@@ -14,7 +14,7 @@ description: >-
 
 - A CLI/dashboard should render natively in Tern instead of ANSI text.
 - The deliverable is one Bun script with no project manifest.
-- Tern rendering needs end-to-end verification in the real Tern runtime.
+- Tern rendering needs end-to-end visual and protocol verification.
 
 Read first:
 
@@ -77,9 +77,66 @@ Follow the Tern design guide:
 - Render local times for humans (`new Date(iso).toTimeString().slice(0, 8)` or
   `Intl.DateTimeFormat`), but keep JSON output in ISO 8601 UTC.
 
-## Verify in real Tern
+## Verify offscreen with `tern shot` (preferred)
 
-Launch the script in a real Tern block (clean up afterwards):
+`tern shot` runs a scenario file against a headless Tern window and writes a PNG
+plus layout JSON for every `shot` command. It needs no real monitor/window
+screenshot, so use it first for layout and visual checks.
+
+Create a scenario (for example `/tmp/app-shot.txt`):
+
+```text
+size 1512 949
+ready
+run "cd /path/to/dir && env TERN_TSP_RECORD=/tmp/app-tsp.jsonl bun app.tsx --watch --interval 60"
+plugins expect "App title"
+plugins expect "text that only appears after data loads"
+wait 500
+shot app-dashboard
+```
+
+Run it:
+
+```sh
+rm -f /tmp/app-tsp.jsonl
+rm -rf /tmp/app-shots
+tern shot /tmp/app-shot.txt --out /tmp/app-shots --theme light
+# -> /tmp/app-shots/app-shot/app-dashboard.png
+#    /tmp/app-shots/app-shot/app-dashboard.layout.json
+```
+
+Then read the PNG with an image reader (or inspect its layout JSON) to verify
+the real rendered page. Without `--theme light`, `tern shot` runs both light and
+dark (scenario names get `-dark`) and takes about twice as long.
+
+`tern shot` pitfalls and reliable waits:
+
+- `run "<command>"` starts the command in the focused shell and returns after
+  ~1.2 s if it keeps running. It does not wait for async HTTP/data work.
+- `plugins expect "<text>"` waits for text in the focused terminal's main/dock
+  or native lens view, including Tern Surface Protocol surfaces from standalone
+  programs; use it to wait for the app title and for data that arrives after a
+  fetch. `wait MS` advances headless virtual time, not real network work.
+- `tern shot` scenarios run non-interactively and may lack the caller's
+  keychain/credential environment (for example `gh auth token` can fail while
+  the same script works in a live pane). Provide a non-interactive flag/fixture
+  in the scenario so the app can fetch public data, and never put secrets in the
+  scenario file. If PATH lacks the bun executable, call it by absolute path.
+- `expect-node "<selector>"` targets mounted DOM elements and is useful for
+  `sf-*` selectors, but `plugins expect "text"` is the direct way to wait on a
+  TSP surface's content.
+- `TERN_TSP_RECORD` inside the `run` command records every TSP message as JSONL;
+  use it to catch protocol `ev:"error"`, missing acks, and frame sequence changes
+  after input. Example checks:
+
+```sh
+jq -c 'select(.dir=="in" and .body.ev?=="error")' /tmp/app-tsp.jsonl
+jq -r 'select(.dir=="out" and .verb=="f") | "s=\(.body.s) ops=\(.body.ops|length)"' /tmp/app-tsp.jsonl
+```
+
+## Verify interactively in a real Tern pane
+
+Use a real block when testing key handling, live panes, or actual terminal layout:
 
 ```sh
 rm -f /tmp/app-tsp.jsonl
@@ -87,32 +144,19 @@ tern split @focused right --json --cwd "$PWD" --keep-open -- \
   env TERN_TSP_RECORD=/tmp/app-tsp.jsonl bun app.tsx --watch --interval 60
 # -> {"block": <id>, ...}
 
-# Wait for the first fetch, then inspect:
-tern capture <block> --surfaces
-jq -c 'select(.dir=="in" and .body.ev?=="error")' /tmp/app-tsp.jsonl
-jq -r 'select(.dir=="out" and .verb=="f") | "s=\(.body.s) ops=\(.body.ops|length)"' /tmp/app-tsp.jsonl
-
-# Drive keys and verify state changes / close:
+tern capture <block> --surfaces   # partial text; may omit stats/table/card bodies
 tern send <block> keys down
 tern send <block> keys r
 tern send <block> keys q
 tern close <block>
 ```
 
-Important verification details:
+Use `tern shot` for reliable visual proof; use a live pane + `tern send` for
+keyboard/state transitions. Full-window screenshots via the `computer` helper
+are a last resort when live-pane layout or real-window behavior cannot be
+covered by `tern shot`.
 
-- `TERN_TSP_RECORD` records every TSP message as JSONL; use it to catch protocol
-  `ev:"error"`, missing acks, and frame sequence changes after key input.
-- `tern capture <block> --surfaces` text extraction may omit stats/table/card
-  bodies. For visual proof use a Tern/macOS window screenshot (e.g. `computer`
-  helper) or inspect the recorded frame tree; do not assume missing text means
-  missing UI.
-- On macOS, screenshots of the real Tern window confirm layout/responsiveness.
-- Close test blocks with `tern close <block>`; delete temporary JSONL files.
-- Without Tern (or in non-TTY), test `TERN_TSP=0 bun app.tsx` (plain fallback),
-  `bun app.tsx --json`, and `--watch` fallback with a short timeout.
-
-### Protocol framing gotcha
+## Protocol framing gotcha
 
 Documentation renders APC as `ESC _ tsp;...` (visual spacing). On the wire the
 bytes are `\x1b_tsp;q;{...}\x1b\\` (ESC, underscore, `tsp;` with **no space**).
