@@ -9,5 +9,7 @@
   },
   "git": {
     "path_tree": true
-  }
+  },
+  "font_size": 14,
+  "ui_font_size": 14
 }
